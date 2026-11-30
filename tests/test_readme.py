@@ -8,7 +8,10 @@ from engine.paths import assert_portable
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 README = (ROOT / "README.md").read_text(encoding="utf-8").replace("\r\n", "\n")
-RESULTS = json.loads((ROOT / "baseline" / "rounds" / "2026-11" / "derived" / "results.json").read_text(encoding="utf-8"))
+DERIVED = ROOT / "baseline" / "rounds" / "2026-11" / "derived"
+RESULTS = json.loads((DERIVED / "results.json").read_text(encoding="utf-8"))
+RANKING = json.loads((DERIVED / "ranking.json").read_text(encoding="utf-8"))
+ORDINAL = {1: "1st", 2: "2nd", 3: "3rd"}
 
 HEADINGS = ["What it is", "Prerequisites", "Quick start", "The menu, walked through", "Scenario R",
             "The 16 criteria", "The lenses", "Methodology and fairness", "The baseline", "Privacy and security",
@@ -62,6 +65,23 @@ def test_baseline_table_equals_results():
         assert r[8] == f'{v["L4_coverage"]}%'
         t3 = v["L5"]["T3"]
         assert r[9] == ("n/a (closed)" if t3 is None else f"{t3:,}")
+
+
+def test_additional_references_table():
+    rows = {r[0].strip("`"): r for r in _rows(_section("The baseline")) if r[0].startswith("`") and len(r) == 6}
+    scored = {s for s, v in RESULTS.items() if v["role"] == "reference" and not v["benchmark"]}
+    assert scored == {"hve-core"} and scored <= set(rows) and {"gsd", "ralph"} <= set(rows)
+    ranks = {r["slug"]: r["rank"] for r in RANKING["profiles"]["baseline"]}
+    for slug in scored:
+        v, r = RESULTS[slug], rows[slug]
+        assert r[1] == v["name"]
+        k = ranks[slug]
+        status = (f'additional reference, scored {v["L1"]["baseline"]:.1f} ± {v["U"]["baseline"]:.1f} '
+                  f'(rank among the {len(ranks)}: {ORDINAL.get(k, f"{k}th")}); L2 {v["L2"]["baseline"]:.1f}, '
+                  f'L3 {v["L3"]}, L4 {v["L4_coverage"]}%, T3 {v["L5"]["T3"]:,}; outside verdicts')
+        assert r[5] == status
+        assert f'scores {v["L1"]["baseline"]:.1f} ± {v["U"]["baseline"]:.1f}' in _section("The baseline")
+        assert f'ranks {ORDINAL.get(k, f"{k}th")} among the {len(ranks)}' in _section("The baseline")
 
 
 def test_links_exist():

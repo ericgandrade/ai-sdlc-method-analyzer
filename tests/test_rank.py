@@ -12,6 +12,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 MEDIAN = [3, 3, 3, 3, 3, 2, 2, 2, 2, 2, 2, 1, 4, 3, 3, 2]
 BEST = [5, 4, 5, 5, 4, 4, 3, 4, 3, 4, 3, 3, 5, 4, 5, 3]
 ORDER = ["ai-dlc", "agile-v", "bmad", "addyosmani", "superpowers", "kiro", "mattpocock", "spec-kit", "openspec"]
+ORDER_ALL = ORDER[:5] + ["hve-core"] + ORDER[5:]     # with the scored additional reference (outside verdicts)
 
 
 @pytest.fixture(autouse=True)
@@ -37,7 +38,9 @@ def with_target(base, slug, scores, U=3.0, role="target", benchmark=False):
 
 def test_baseline_order_and_median_best(base):
     out = rk.rank(base)
-    assert [r["slug"] for r in out["profiles"]["baseline"]] == ORDER
+    assert [r["slug"] for r in out["profiles"]["baseline"]] == ORDER_ALL
+    assert [r["slug"] for r in out["profiles"]["baseline"] if base[r["slug"]]["benchmark"]] == ORDER
+    assert out["benchmark_set"] == sorted(ORDER)
     assert out["median_refs"] == MEDIAN and out["best_refs"] == BEST
 
 

@@ -1,10 +1,10 @@
 # AI development methods: comparative assessment
 
-Date-base **2026-11-27** · Methodology **v1.0 a6e39537** · Rubric **v2.0 8d5b63ea** · Methods **9** · Round **2026-11**
+Date-base **2026-11-27** · Methodology **v1.0 a6e39537** · Rubric **v2.0 8d5b63ea** · Methods **10** · Round **2026-11**
 
 ## Overview
 
-This report compares 9 AI development methods on 16 weighted criteria (L1) and four lenses (L2 to L5), under methodology v1.0 and rubric v2.0. The data are the shipped baseline round 2026-11: each public method was read at a pinned commit, listed in the footer.
+This report compares 10 AI development methods on 16 weighted criteria (L1) and four lenses (L2 to L5), under methodology v1.0 and rubric v2.0. The data are the shipped baseline round 2026-11: each public method was read at a pinned commit, listed in the footer.
 
 The 9 frozen benchmarks form the comparison set. Two scorers rated each method independently, a reconciler merged their sheets, and every lens reading was audited.
 
@@ -14,7 +14,7 @@ Under baseline weights, AWS AI-DLC leads at 68.6 ± 3.1; Agile V, BMad Method v7
 
 **Key message:** AWS AI-DLC leads under baseline weights; 3 methods share the technical-tie group.
 
-- **Methods assessed:** 9
+- **Methods assessed:** 10
 - **Leader (baseline):** AWS AI-DLC 68.6
 - **Target:** n/a
 - **Target position:** n/a
@@ -27,10 +27,11 @@ Under baseline weights, AWS AI-DLC leads at 68.6 ± 3.1; Agile V, BMad Method v7
 | 3 | BMad Method v7 | benchmark | 66.8 | 2.7 | 66.8 ± 2.7 | technical-tie | -1.8 |
 | 4 | Addy Osmani agent-skills | benchmark | 57.6 | 2.9 | 57.6 ± 2.9 | below | -11.0 |
 | 5 | Superpowers | benchmark | 56.0 | 2.3 | 56.0 ± 2.3 | below | -12.6 |
-| 6 | AWS Kiro | benchmark | 44.4 | 2.7 | 44.4 ± 2.7 | below | -24.2 |
-| 7 | Matt Pocock skills | benchmark | 43.8 | 2.8 | 43.8 ± 2.8 | below | -24.8 |
-| 8 | GitHub Spec Kit | benchmark | 43.2 | 2.6 | 43.2 ± 2.6 | below | -25.4 |
-| 9 | OpenSpec | benchmark | 38.8 | 2.6 | 38.8 ± 2.6 | below | -29.8 |
+| 6 | Microsoft HVE Core | additional reference | 45.4 | 3.2 | 45.4 ± 3.2 | below | -23.2 |
+| 7 | AWS Kiro | benchmark | 44.4 | 2.7 | 44.4 ± 2.7 | below | -24.2 |
+| 8 | Matt Pocock skills | benchmark | 43.8 | 2.8 | 43.8 ± 2.8 | below | -24.8 |
+| 9 | GitHub Spec Kit | benchmark | 43.2 | 2.6 | 43.2 ± 2.6 | below | -25.4 |
+| 10 | OpenSpec | benchmark | 38.8 | 2.6 | 38.8 ± 2.6 | below | -29.8 |
 
 > **How to read.** Each total is the 0–100 weighted sum of the 16 criteria on scenario R, with baseline weights; the denominator is the full 16-criterion scale, the same for every method. The band runs from T − U to T + U with a tick at T. Two methods differ only when the gap exceeds the margin M = max(5, 2·√(U₁² + U₂²)) (methodology §9); a smaller gap is a technical tie. Role chips mark the 9 frozen benchmarks, additional references (outside verdicts) and targets.
 
@@ -80,25 +81,25 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 
 *Columns in baseline ranking order. The number sits beside each ball.*
 
-| # | Criterion | Weight | AWS AI-DLC | Agile V | BMad Method v7 | Addy Osmani agent-skills | Superpowers | AWS Kiro | Matt Pocock skills | GitHub Spec Kit | OpenSpec |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| C1 | Ease of adoption | 6 | ◑ 2 | ◑⁺ 3 | ● 5 | ◑ 2 | ◑ 2 | ◕ 4 | ◑ 2 | ◕ 4 | ◑⁺ 3 |
-| C2 | Requirements and specification | 8 | ◕ 4 | ◑ 2 | ◕ 4 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ◕ 4 |
-| C3 | Code quality practices | 9 | ◑⁺ 3 | ◑⁺ 3 | ◑⁺ 3 | ● 5 | ◕ 4 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 |
-| C4 | Verification and evidence | 9 | ● 5 | ● 5 | ◕ 4 | ◑⁺ 3 | ◕ 4 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 |
-| C5 | Code review rigor | 8 | ◕ 4 | ◕ 4 | ◕ 4 | ◑⁺ 3 | ◕ 4 | ◑ 2 | ◑ 2 | ◔ 1 | ◑ 2 |
-| C6 | Loop engineering | 7 | ◕ 4 | ◕ 4 | ◕ 4 | ◑ 2 | ◕ 4 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 |
-| C7 | Graph engineering | 4 | ◑⁺ 3 | ◑⁺ 3 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑ 2 |
-| C8 | Autonomous execution safety | 6 | ◕ 4 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑ 2 | ○ 0 |
-| C9 | Traceability end to end | 5 | ◑⁺ 3 | ◑⁺ 3 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 | ◔ 1 |
-| C10 | Human governance | 6 | ◑⁺ 3 | ◕ 4 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 |
-| C11 | Security by default | 6 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 | ◔ 1 | ◑ 2 | ◔ 1 | ◑ 2 | ◔ 1 |
-| C12 | Release and operations | 6 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ○ 0 | ◔ 1 | ◔ 1 | ◔ 1 | ◔ 1 |
-| C13 | Context engineering and token efficiency | 6 | ● 5 | ◕ 4 | ◕ 4 | ● 5 | ● 5 | ◑⁺ 3 | ◕ 4 | ◑⁺ 3 | ◑ 2 |
-| C14 | Right-sizing and brownfield | 6 | ◑⁺ 3 | ◕ 4 | ◑⁺ 3 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 | ◑⁺ 3 | ◑ 2 | ◑ 2 |
-| C15 | Portability and extensibility | 4 | ◑ 2 | ● 5 | ◑ 2 | ◕ 4 | ◕ 4 | ◑ 2 | ◑⁺ 3 | ● 5 | ◑ 2 |
-| C16 | Learning loop and measured outcomes | 4 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 | ○ 0 | ◑ 2 | ◑ 2 | ◑ 2 | ○ 0 | ○ 0 |
-|  | Total (baseline) | 100 | 68.6 | 67.0 | 66.8 | 57.6 | 56.0 | 44.4 | 43.8 | 43.2 | 38.8 |
+| # | Criterion | Weight | AWS AI-DLC | Agile V | BMad Method v7 | Addy Osmani agent-skills | Superpowers | Microsoft HVE Core | AWS Kiro | Matt Pocock skills | GitHub Spec Kit | OpenSpec |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| C1 | Ease of adoption | 6 | ◑ 2 | ◑⁺ 3 | ● 5 | ◑ 2 | ◑ 2 | ◑ 2 | ◕ 4 | ◑ 2 | ◕ 4 | ◑⁺ 3 |
+| C2 | Requirements and specification | 8 | ◕ 4 | ◑ 2 | ◕ 4 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ◕ 4 |
+| C3 | Code quality practices | 9 | ◑⁺ 3 | ◑⁺ 3 | ◑⁺ 3 | ● 5 | ◕ 4 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 |
+| C4 | Verification and evidence | 9 | ● 5 | ● 5 | ◕ 4 | ◑⁺ 3 | ◕ 4 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 |
+| C5 | Code review rigor | 8 | ◕ 4 | ◕ 4 | ◕ 4 | ◑⁺ 3 | ◕ 4 | ◑ 2 | ◑ 2 | ◑ 2 | ◔ 1 | ◑ 2 |
+| C6 | Loop engineering | 7 | ◕ 4 | ◕ 4 | ◕ 4 | ◑ 2 | ◕ 4 | ◕ 4 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 |
+| C7 | Graph engineering | 4 | ◑⁺ 3 | ◑⁺ 3 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑ 2 |
+| C8 | Autonomous execution safety | 6 | ◕ 4 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 | ○ 0 |
+| C9 | Traceability end to end | 5 | ◑⁺ 3 | ◑⁺ 3 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑ 2 | ◔ 1 |
+| C10 | Human governance | 6 | ◑⁺ 3 | ◕ 4 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 | ◑ 2 |
+| C11 | Security by default | 6 | ◑ 2 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 | ◔ 1 | ◑ 2 | ◑ 2 | ◔ 1 | ◑ 2 | ◔ 1 |
+| C12 | Release and operations | 6 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ○ 0 | ◔ 1 | ◔ 1 | ◔ 1 | ◔ 1 | ◔ 1 |
+| C13 | Context engineering and token efficiency | 6 | ● 5 | ◕ 4 | ◕ 4 | ● 5 | ● 5 | ◑⁺ 3 | ◑⁺ 3 | ◕ 4 | ◑⁺ 3 | ◑ 2 |
+| C14 | Right-sizing and brownfield | 6 | ◑⁺ 3 | ◕ 4 | ◑⁺ 3 | ◑⁺ 3 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ◑⁺ 3 | ◑ 2 | ◑ 2 |
+| C15 | Portability and extensibility | 4 | ◑ 2 | ● 5 | ◑ 2 | ◕ 4 | ◕ 4 | ◑ 2 | ◑ 2 | ◑⁺ 3 | ● 5 | ◑ 2 |
+| C16 | Learning loop and measured outcomes | 4 | ◑⁺ 3 | ◑ 2 | ◑⁺ 3 | ○ 0 | ◑ 2 | ◔ 1 | ◑ 2 | ◑ 2 | ○ 0 | ○ 0 |
+|  | Total (baseline) | 100 | 68.6 | 67.0 | 66.8 | 57.6 | 56.0 | 45.4 | 44.4 | 43.8 | 43.2 | 38.8 |
 
 **Who leads each criterion** (benchmark set)
 
@@ -127,57 +128,57 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 
 *Group cells show the share of the group's points (2 per feature); coverage is over all 34 features.*
 
-| Group | AWS AI-DLC | Agile V | BMad Method v7 | Addy Osmani agent-skills | Superpowers | AWS Kiro | Matt Pocock skills | GitHub Spec Kit | OpenSpec |
-|---|---|---|---|---|---|---|---|---|---|
-| Discovery | ● 100% | ● 88% | ● 100% | ● 88% | ◑ 62% | ◑ 62% | ◑ 38% | ◕ 75% | ◕ 75% |
-| Design | ● 88% | ◕ 75% | ● 100% | ● 88% | ◕ 75% | ◑ 62% | ● 88% | ◕ 75% | ◑ 62% |
-| Construction | ● 88% | ◕ 75% | ◕ 75% | ● 100% | ● 88% | ◑ 50% | ● 88% | ◑ 38% | ○ 0% |
-| Verification | ◕ 75% | ● 88% | ● 88% | ● 100% | ◑ 62% | ◑ 50% | ◑ 50% | ◔ 25% | ◔ 25% |
-| Autonomy | ◕ 70% | ◑ 40% | ◑ 60% | ◑ 60% | ◑ 60% | ◕ 70% | ◔ 30% | ◑ 50% | ◔ 30% |
-| Governance | ◕ 67% | ◕ 67% | ◑ 50% | ◔ 17% | ◔ 17% | ◔ 33% | ◔ 17% | ◑ 50% | ○ 0% |
-| Operations | ◕ 75% | ◑ 62% | ◕ 75% | ◑ 50% | ○ 12% | ◔ 25% | ◑ 38% | ○ 12% | ◑ 38% |
-| Ecosystem | ● 100% | ◕ 83% | ◕ 83% | ● 100% | ◕ 83% | ◔ 33% | ◕ 83% | ● 100% | ● 100% |
-| Economy | ● 100% | ◕ 67% | ◕ 67% | ◕ 67% | ◕ 67% | ◔ 33% | ◔ 33% | ◔ 17% | ◔ 33% |
-| Coverage | 84% | 71% | 78% | 75% | 59% | 49% | 51% | 49% | 40% |
+| Group | AWS AI-DLC | Agile V | BMad Method v7 | Addy Osmani agent-skills | Superpowers | Microsoft HVE Core | AWS Kiro | Matt Pocock skills | GitHub Spec Kit | OpenSpec |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Discovery | ● 100% | ● 88% | ● 100% | ● 88% | ◑ 62% | ◕ 75% | ◑ 62% | ◑ 38% | ◕ 75% | ◕ 75% |
+| Design | ● 88% | ◕ 75% | ● 100% | ● 88% | ◕ 75% | ◕ 75% | ◑ 62% | ● 88% | ◕ 75% | ◑ 62% |
+| Construction | ● 88% | ◕ 75% | ◕ 75% | ● 100% | ● 88% | ◑ 62% | ◑ 50% | ● 88% | ◑ 38% | ○ 0% |
+| Verification | ◕ 75% | ● 88% | ● 88% | ● 100% | ◑ 62% | ◑ 62% | ◑ 50% | ◑ 50% | ◔ 25% | ◔ 25% |
+| Autonomy | ◕ 70% | ◑ 40% | ◑ 60% | ◑ 60% | ◑ 60% | ◑ 50% | ◕ 70% | ◔ 30% | ◑ 50% | ◔ 30% |
+| Governance | ◕ 67% | ◕ 67% | ◑ 50% | ◔ 17% | ◔ 17% | ◑ 50% | ◔ 33% | ◔ 17% | ◑ 50% | ○ 0% |
+| Operations | ◕ 75% | ◑ 62% | ◕ 75% | ◑ 50% | ○ 12% | ◔ 25% | ◔ 25% | ◑ 38% | ○ 12% | ◑ 38% |
+| Ecosystem | ● 100% | ◕ 83% | ◕ 83% | ● 100% | ◕ 83% | ◕ 67% | ◔ 33% | ◕ 83% | ● 100% | ● 100% |
+| Economy | ● 100% | ◕ 67% | ◕ 67% | ◕ 67% | ◕ 67% | ◕ 67% | ◔ 33% | ◔ 33% | ◔ 17% | ◔ 33% |
+| Coverage | 84% | 71% | 78% | 75% | 59% | 59% | 49% | 51% | 49% | 40% |
 
 ### All 34 features
 
-| # | Feature | AWS AI-DLC | Agile V | BMad Method v7 | Addy Osmani agent-skills | Superpowers | AWS Kiro | Matt Pocock skills | GitHub Spec Kit | OpenSpec |
-|---|---|---|---|---|---|---|---|---|---|---|
-| F1 | Structured elicitation | ● 2 | ◑ 1 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ● 2 | ◑ 1 |
-| F2 | Spec template with testable acceptance criteria | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ● 2 | ● 2 |
-| F3 | Independent spec critique | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 |
-| F4 | Spec change control | ● 2 | ● 2 | ● 2 | ● 2 | ○ 0 | ◑ 1 | ○ 0 | ◑ 1 | ● 2 |
-| F5 | Task decomposition with explicit dependencies | ● 2 | ◑ 1 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 |
-| F6 | Decision records (ADR) | ◑ 1 | ◑ 1 | ● 2 | ● 2 | ● 2 | ○ 0 | ● 2 | ● 2 | ● 2 |
-| F7 | Existing-code mapping (brownfield) | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 |
-| F8 | Routing by size or risk | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ● 2 | ◑ 1 | ◑ 1 |
-| F9 | Test-first | ◑ 1 | ◑ 1 | ◑ 1 | ● 2 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ○ 0 |
-| F10 | Systematic debugging | ● 2 | ◑ 1 | ◑ 1 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 |
-| F11 | Role-specialised agents | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ○ 0 | ○ 0 |
-| F12 | Subagents with isolated context and brief | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ○ 0 |
-| F13 | Verification gate with fresh command evidence | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 |
-| F14 | Review by a context independent of the author | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ○ 0 | ◑ 1 |
-| F15 | Multiple review lenses with consolidation | ◑ 1 | ◑ 1 | ● 2 | ● 2 | ○ 0 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 |
-| F16 | Security review or threat modelling | ◑ 1 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ◑ 1 | ○ 0 | ◑ 1 | ○ 0 |
-| F17 | Iteration loop with numeric bound and action | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ○ 0 | ● 2 | ○ 0 |
-| F18 | Multi-session execution without a human between tasks | ○ 0 | ○ 0 | ◑ 1 | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 |
-| F19 | Execution isolation (branch, worktree, sandbox) | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 |
-| F20 | Persisted state and resume | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ● 2 |
-| F21 | Environment-enforced limits (hooks, permissions, sandbox) | ● 2 | ○ 0 | ○ 0 | ◑ 1 | ○ 0 | ● 2 | ○ 0 | ○ 0 | ○ 0 |
-| F22 | Recorded human approvals (who, when, version) | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 | ○ 0 | ○ 0 | ◑ 1 | ○ 0 |
-| F23 | Traceable IDs requirement→task→test | ◑ 1 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 |
-| F24 | Exportable or tool-checked audit trail | ● 2 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 | ◑ 1 | ○ 0 | ◑ 1 | ○ 0 |
-| F25 | Release with rollback | ◑ 1 | ◑ 1 | ◑ 1 | ● 2 | ○ 0 | ○ 0 | ○ 0 | ○ 0 | ◑ 1 |
-| F26 | Incident and postmortem | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 | ○ 0 | ○ 0 | ○ 0 |
-| F27 | Retrospective that changes the environment | ● 2 | ◑ 1 | ● 2 | ○ 0 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 |
-| F28 | Cross-session memory | ● 2 | ● 2 | ● 2 | ◑ 1 | ○ 0 | ◑ 1 | ● 2 | ◑ 1 | ● 2 |
-| F29 | Official support for 3+ agent platforms | ● 2 | ● 2 | ◑ 1 | ● 2 | ● 2 | ○ 0 | ● 2 | ● 2 | ● 2 |
-| F30 | Versioned installer and update | ● 2 | ◑ 1 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 |
-| F31 | Automatic validation of the method itself | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ○ 0 | ◑ 1 | ● 2 | ● 2 |
-| F32 | Token or cost telemetry | ● 2 | ◑ 1 | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 | ○ 0 |
-| F33 | Context or artifact size budget | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ● 2 |
-| F34 | Evals that measure the method's behaviour | ● 2 | ◑ 1 | ◑ 1 | ● 2 | ◑ 1 | ○ 0 | ○ 0 | ○ 0 | ○ 0 |
+| # | Feature | AWS AI-DLC | Agile V | BMad Method v7 | Addy Osmani agent-skills | Superpowers | Microsoft HVE Core | AWS Kiro | Matt Pocock skills | GitHub Spec Kit | OpenSpec |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| F1 | Structured elicitation | ● 2 | ◑ 1 | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ● 2 | ● 2 | ◑ 1 |
+| F2 | Spec template with testable acceptance criteria | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ● 2 | ◑ 1 | ● 2 | ● 2 |
+| F3 | Independent spec critique | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ● 2 | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 |
+| F4 | Spec change control | ● 2 | ● 2 | ● 2 | ● 2 | ○ 0 | ◑ 1 | ◑ 1 | ○ 0 | ◑ 1 | ● 2 |
+| F5 | Task decomposition with explicit dependencies | ● 2 | ◑ 1 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 |
+| F6 | Decision records (ADR) | ◑ 1 | ◑ 1 | ● 2 | ● 2 | ● 2 | ◑ 1 | ○ 0 | ● 2 | ● 2 | ● 2 |
+| F7 | Existing-code mapping (brownfield) | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 |
+| F8 | Routing by size or risk | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ● 2 | ● 2 | ◑ 1 | ◑ 1 |
+| F9 | Test-first | ◑ 1 | ◑ 1 | ◑ 1 | ● 2 | ● 2 | ○ 0 | ◑ 1 | ● 2 | ◑ 1 | ○ 0 |
+| F10 | Systematic debugging | ● 2 | ◑ 1 | ◑ 1 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 |
+| F11 | Role-specialised agents | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ○ 0 | ○ 0 |
+| F12 | Subagents with isolated context and brief | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ○ 0 |
+| F13 | Verification gate with fresh command evidence | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 |
+| F14 | Review by a context independent of the author | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ● 2 | ○ 0 | ◑ 1 |
+| F15 | Multiple review lenses with consolidation | ◑ 1 | ◑ 1 | ● 2 | ● 2 | ○ 0 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 |
+| F16 | Security review or threat modelling | ◑ 1 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 | ◑ 1 | ○ 0 |
+| F17 | Iteration loop with numeric bound and action | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ◑ 1 | ◑ 1 | ○ 0 | ● 2 | ○ 0 |
+| F18 | Multi-session execution without a human between tasks | ○ 0 | ○ 0 | ◑ 1 | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 |
+| F19 | Execution isolation (branch, worktree, sandbox) | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 | ● 2 | ○ 0 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 |
+| F20 | Persisted state and resume | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ● 2 |
+| F21 | Environment-enforced limits (hooks, permissions, sandbox) | ● 2 | ○ 0 | ○ 0 | ◑ 1 | ○ 0 | ◑ 1 | ● 2 | ○ 0 | ○ 0 | ○ 0 |
+| F22 | Recorded human approvals (who, when, version) | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 | ◑ 1 | ○ 0 | ○ 0 | ◑ 1 | ○ 0 |
+| F23 | Traceable IDs requirement→task→test | ◑ 1 | ● 2 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 |
+| F24 | Exportable or tool-checked audit trail | ● 2 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 | ◑ 1 | ◑ 1 | ○ 0 | ◑ 1 | ○ 0 |
+| F25 | Release with rollback | ◑ 1 | ◑ 1 | ◑ 1 | ● 2 | ○ 0 | ○ 0 | ○ 0 | ○ 0 | ○ 0 | ◑ 1 |
+| F26 | Incident and postmortem | ◑ 1 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 | ◑ 1 | ○ 0 | ○ 0 | ○ 0 | ○ 0 |
+| F27 | Retrospective that changes the environment | ● 2 | ◑ 1 | ● 2 | ○ 0 | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 |
+| F28 | Cross-session memory | ● 2 | ● 2 | ● 2 | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 | ● 2 | ◑ 1 | ● 2 |
+| F29 | Official support for 3+ agent platforms | ● 2 | ● 2 | ◑ 1 | ● 2 | ● 2 | ○ 0 | ○ 0 | ● 2 | ● 2 | ● 2 |
+| F30 | Versioned installer and update | ● 2 | ◑ 1 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 |
+| F31 | Automatic validation of the method itself | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ● 2 | ○ 0 | ◑ 1 | ● 2 | ● 2 |
+| F32 | Token or cost telemetry | ● 2 | ◑ 1 | ◑ 1 | ○ 0 | ◑ 1 | ◑ 1 | ◑ 1 | ○ 0 | ○ 0 | ○ 0 |
+| F33 | Context or artifact size budget | ● 2 | ● 2 | ● 2 | ● 2 | ● 2 | ◑ 1 | ◑ 1 | ● 2 | ◑ 1 | ● 2 |
+| F34 | Evals that measure the method's behaviour | ● 2 | ◑ 1 | ◑ 1 | ● 2 | ◑ 1 | ● 2 | ○ 0 | ○ 0 | ○ 0 | ○ 0 |
 
 ## Autonomy × safety (C8) × maturity
 
@@ -190,6 +191,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | BMad Method v7 | A2 | 3 | 66.8 | assisted |
 | Addy Osmani agent-skills | A2 | 2 | 57.6 | assisted |
 | Superpowers | A3 | 3 | 56.0 | orchestrates with partial protection |
+| Microsoft HVE Core | A3 | 2 | 45.4 | autonomy above protection |
 | AWS Kiro | A3 | 2 | 44.4 | autonomy above protection |
 | Matt Pocock skills | A3 | 2 | 43.8 | autonomy above protection |
 | GitHub Spec Kit | A2 | 2 | 43.2 | assisted |
@@ -208,6 +210,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | BMad Method v7 | 1,813 | 2,008 | 41,183 | 515,146 | tiktoken o200k_base |
 | Addy Osmani agent-skills | 2,338 | 3,893 | 32,577 | 199,401 | tiktoken o200k_base |
 | Superpowers | 1,245 | 3,820 | 16,282 | 226,283 | tiktoken o200k_base |
+| Microsoft HVE Core | 19,809 | 9,941 | 57,794 | 4,363,212 | tiktoken o200k_base |
 | AWS Kiro | n/m | n/m | n/m | n/m | tiktoken o200k_base |
 | Matt Pocock skills | 575 | 1,278 | 10,562 | 171,389 | tiktoken o200k_base |
 | GitHub Spec Kit | 942 | 2,739 | 32,240 | 983,534 | tiktoken o200k_base |
@@ -226,36 +229,38 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | BMad Method v7 | 66.8 (3) | 65.0 (3) | 68.8 (1) | 65.2 (3) | 67.8 (2) |
 | Addy Osmani agent-skills | 57.6 (4) | 55.0 (4) | 60.2 (4) | 54.6 (4) | 57.2 (5) |
 | Superpowers | 56.0 (5) | 53.8 (5) | 58.4 (5) | 51.0 (5) | 60.2 (4) |
-| AWS Kiro | 44.4 (6) | 45.0 (6) | 48.2 (6) | 41.6 (6) | 45.2 (6) |
-| Matt Pocock skills | 43.8 (7) | 43.8 (7) | 46.6 (8) | 40.4 (7) | 44.6 (7) |
-| GitHub Spec Kit | 43.2 (8) | 43.8 (7) | 48.2 (6) | 39.6 (8) | 43.2 (8) |
-| OpenSpec | 38.8 (9) | 36.2 (9) | 40.6 (9) | 37.2 (9) | 36.8 (9) |
+| Microsoft HVE Core | 45.4 (6) | 45.0 (6) | 45.4 (9) | 44.8 (6) | 48.8 (6) |
+| AWS Kiro | 44.4 (7) | 45.0 (6) | 48.2 (6) | 41.6 (7) | 45.2 (7) |
+| Matt Pocock skills | 43.8 (8) | 43.8 (8) | 46.6 (8) | 40.4 (8) | 44.6 (8) |
+| GitHub Spec Kit | 43.2 (9) | 43.8 (8) | 48.2 (6) | 39.6 (9) | 43.2 (9) |
+| OpenSpec | 38.8 (10) | 36.2 (10) | 40.6 (10) | 37.2 (10) | 36.8 (10) |
 | Leader | AWS AI-DLC | AWS AI-DLC | BMad Method v7 | AWS AI-DLC | AWS AI-DLC |
 
 **P(first)** over 10,000 draws per sampler (seed 20261127).
 
 | Method | Centred | Uniform | Score perturbation | Mean rank (centred) |
 |---|---|---|---|---|
-| AWS AI-DLC | 0.591 | 0.401 | 0.616 | 1.52 |
-| Agile V | 0.251 | 0.399 | 0.207 | 2.18 |
-| BMad Method v7 | 0.158 | 0.189 | 0.177 | 2.32 |
+| AWS AI-DLC | 0.591 | 0.401 | 0.620 | 1.52 |
+| Agile V | 0.251 | 0.399 | 0.201 | 2.18 |
+| BMad Method v7 | 0.158 | 0.189 | 0.179 | 2.32 |
 | Addy Osmani agent-skills | 0.001 | 0.012 | 0.000 | 4.31 |
 | Superpowers | 0.000 | 0.000 | 0.000 | 4.67 |
-| AWS Kiro | 0.000 | 0.000 | 0.000 | 6.68 |
-| Matt Pocock skills | 0.000 | 0.000 | 0.000 | 7.07 |
-| GitHub Spec Kit | 0.000 | 0.000 | 0.000 | 7.39 |
-| OpenSpec | 0.000 | 0.000 | 0.000 | 8.87 |
+| Microsoft HVE Core | 0.000 | 0.000 | 0.000 | 6.81 |
+| AWS Kiro | 0.000 | 0.000 | 0.000 | 7.34 |
+| Matt Pocock skills | 0.000 | 0.000 | 0.000 | 7.80 |
+| GitHub Spec Kit | 0.000 | 0.000 | 0.000 | 8.18 |
+| OpenSpec | 0.000 | 0.000 | 0.000 | 9.86 |
 
 **Tornado** (each weight × 0.5 and × 1.5): methods whose rank moves, and who is first.
 
 | # | Methods moved (max) | First under the change |
 |---|---|---|
-| C1 | 4 | AWS AI-DLC, BMad Method v7 |
+| C1 | 6 | AWS AI-DLC, BMad Method v7 |
 | C2 | 4 | Agile V, AWS AI-DLC |
 | C3 | 2 | AWS AI-DLC |
 | C4 | 2 | AWS AI-DLC |
 | C5 | 2 | AWS AI-DLC |
-| C6 | 0 | AWS AI-DLC |
+| C6 | 2 | AWS AI-DLC |
 | C7 | 0 | AWS AI-DLC |
 | C8 | 2 | AWS AI-DLC |
 | C9 | 0 | AWS AI-DLC |
@@ -308,7 +313,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | Pin | 1c557ea27781 |
 | Source | https://github.com/awslabs/aidlc-workflows |
 
-**Key message:** ranks 1 of 9 under baseline weights at 68.6 ± 3.1.
+**Key message:** ranks 1 of 10 under baseline weights at 68.6 ± 3.1.
 
 | # | Criterion | L1 | u |
 |---|---|---|---|
@@ -360,7 +365,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | Pin | 4bcc9172f7e0 |
 | Source | https://github.com/Agile-V/agile_v_skills |
 
-**Key message:** ranks 2 of 9 under baseline weights at 67.0 ± 3.6.
+**Key message:** ranks 2 of 10 under baseline weights at 67.0 ± 3.6.
 
 | # | Criterion | L1 | u |
 |---|---|---|---|
@@ -412,7 +417,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | Pin | e435a22574fe |
 | Source | https://github.com/bmad-code-org/BMAD-METHOD |
 
-**Key message:** ranks 3 of 9 under baseline weights at 66.8 ± 2.7.
+**Key message:** ranks 3 of 10 under baseline weights at 66.8 ± 2.7.
 
 | # | Criterion | L1 | u |
 |---|---|---|---|
@@ -464,7 +469,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | Pin | 39b723ceebf8 |
 | Source | https://github.com/addyosmani/agent-skills |
 
-**Key message:** ranks 4 of 9 under baseline weights at 57.6 ± 2.9.
+**Key message:** ranks 4 of 10 under baseline weights at 57.6 ± 2.9.
 
 | # | Criterion | L1 | u |
 |---|---|---|---|
@@ -516,7 +521,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | Pin | 22f0b463e7a5 |
 | Source | https://github.com/obra/superpowers |
 
-**Key message:** ranks 5 of 9 under baseline weights at 56.0 ± 2.3.
+**Key message:** ranks 5 of 10 under baseline weights at 56.0 ± 2.3.
 
 | # | Criterion | L1 | u |
 |---|---|---|---|
@@ -554,6 +559,58 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | C1 | 2 | 3 | 5 | BMad Method v7 |
 | C11 | 1 | 2 | 3 | Addy Osmani agent-skills, Agile V |
 
+### Microsoft HVE Core (45.4, additional reference)
+
+| Field | Value |
+|---|---|
+| Name | Microsoft HVE Core |
+| Origin | Microsoft (open source) |
+| Role | additional reference |
+| Type | open |
+| Status | implemented |
+| Host | GitHub Copilot |
+| Licence | MIT |
+| Pin | 5e9d0dbb195c |
+| Source | https://github.com/microsoft/hve-core |
+
+**Key message:** ranks 6 of 10 under baseline weights at 45.4 ± 3.2.
+
+| # | Criterion | L1 | u |
+|---|---|---|---|
+| C1 | Ease of adoption | ◑ 2 | 0.5 |
+| C2 | Requirements and specification | ◑⁺ 3 | 0.5 |
+| C3 | Code quality practices | ◑ 2 | 1 |
+| C4 | Verification and evidence | ◑ 2 | 0.5 |
+| C5 | Code review rigor | ◑ 2 | 0.5 |
+| C6 | Loop engineering | ◕ 4 | 0.5 |
+| C7 | Graph engineering | ◑⁺ 3 | 0.5 |
+| C8 | Autonomous execution safety | ◑ 2 | 0.5 |
+| C9 | Traceability end to end | ◑⁺ 3 | 0.5 |
+| C10 | Human governance | ◑ 2 | 0.5 |
+| C11 | Security by default | ◑ 2 | 0.5 |
+| C12 | Release and operations | ◔ 1 | 0.5 |
+| C13 | Context engineering and token efficiency | ◑⁺ 3 | 0.5 |
+| C14 | Right-sizing and brownfield | ◑ 2 | 1 |
+| C15 | Portability and extensibility | ◑ 2 | 0.5 |
+| C16 | Learning loop and measured outcomes | ◔ 1 | 0.5 |
+
+| Lens | Value |
+|---|---|
+| L2 ceiling (baseline) | 51.4 |
+| L3 autonomy | A3 (confidence M) |
+| L4 coverage | 59% |
+| L5 T1 tokens | 19,809 |
+
+**Strengths** (at the benchmark best): C6, C7, C9.
+
+**Weakest three versus the benchmark median**
+
+| # | Score | Median | Best | Leaders |
+|---|---|---|---|---|
+| C3 | 2 | 3 | 5 | Addy Osmani agent-skills |
+| C4 | 2 | 3 | 5 | Agile V, AWS AI-DLC |
+| C5 | 2 | 3 | 4 | Agile V, AWS AI-DLC, BMad Method v7, Superpowers |
+
 ### AWS Kiro (44.4, benchmark)
 
 | Field | Value |
@@ -568,7 +625,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | Pin | efac9e3a1e15 |
 | Source | https://github.com/kirodotdev/Kiro |
 
-**Key message:** ranks 6 of 9 under baseline weights at 44.4 ± 2.7.
+**Key message:** ranks 7 of 10 under baseline weights at 44.4 ± 2.7.
 
 | # | Criterion | L1 | u |
 |---|---|---|---|
@@ -620,7 +677,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | Pin | 5863806dd4e1 |
 | Source | https://github.com/mattpocock/skills |
 
-**Key message:** ranks 7 of 9 under baseline weights at 43.8 ± 2.8.
+**Key message:** ranks 8 of 10 under baseline weights at 43.8 ± 2.8.
 
 | # | Criterion | L1 | u |
 |---|---|---|---|
@@ -672,7 +729,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | Pin | a4d571229e16 |
 | Source | https://github.com/github/spec-kit |
 
-**Key message:** ranks 8 of 9 under baseline weights at 43.2 ± 2.6.
+**Key message:** ranks 9 of 10 under baseline weights at 43.2 ± 2.6.
 
 | # | Criterion | L1 | u |
 |---|---|---|---|
@@ -724,7 +781,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 | Pin | 0c737dc1b543 |
 | Source | https://github.com/Fission-AI/OpenSpec |
 
-**Key message:** ranks 9 of 9 under baseline weights at 38.8 ± 2.6.
+**Key message:** ranks 10 of 10 under baseline weights at 38.8 ± 2.6.
 
 | # | Criterion | L1 | u |
 |---|---|---|---|
@@ -772,7 +829,7 @@ Evidence must cite a file and line at the pinned commit; roadmaps and claims do 
 - **Isolation note (#86):** scorer stages run per instance, but while they run in parallel and the hook cannot identify agents, one scorer could write into another's sealed folder. Write isolation between parallel scorers is then prompt-only.
 - **Residual state-integrity risk (#78):** where the hook cannot tell sessions apart, non-privileged state commands for the running stage are bounded by declared-output and hash checks but not prevented.
 - **Excluded directories:** none.
-- **Comparison set:** the 9 frozen benchmarks; no additional references.
+- **Comparison set:** the 9 frozen benchmarks; additional references outside verdicts: Microsoft HVE Core.
 - **Cross-round status:** all methods are same-round.
 - **Self-assessment:** none.
 - **Krippendorff's α:** not applicable: no target run in this report.
@@ -794,4 +851,4 @@ Code and shipped data are under the MIT licence; each reference method keeps its
 
 No telemetry: the tool sends nothing anywhere. The AI provider that runs the agents processes the files they read under its own terms.
 
-Sources: [Addy Osmani agent-skills](https://github.com/addyosmani/agent-skills) · [Agile V](https://github.com/Agile-V/agile_v_skills) · [AWS AI-DLC](https://github.com/awslabs/aidlc-workflows) · [BMad Method v7](https://github.com/bmad-code-org/BMAD-METHOD) · [AWS Kiro](https://github.com/kirodotdev/Kiro) · [Matt Pocock skills](https://github.com/mattpocock/skills) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [GitHub Spec Kit](https://github.com/github/spec-kit) · [Superpowers](https://github.com/obra/superpowers)
+Sources: [Addy Osmani agent-skills](https://github.com/addyosmani/agent-skills) · [Agile V](https://github.com/Agile-V/agile_v_skills) · [AWS AI-DLC](https://github.com/awslabs/aidlc-workflows) · [BMad Method v7](https://github.com/bmad-code-org/BMAD-METHOD) · [Microsoft HVE Core](https://github.com/microsoft/hve-core) · [AWS Kiro](https://github.com/kirodotdev/Kiro) · [Matt Pocock skills](https://github.com/mattpocock/skills) · [OpenSpec](https://github.com/Fission-AI/OpenSpec) · [GitHub Spec Kit](https://github.com/github/spec-kit) · [Superpowers](https://github.com/obra/superpowers)

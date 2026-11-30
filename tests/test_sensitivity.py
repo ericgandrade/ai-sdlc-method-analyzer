@@ -66,7 +66,8 @@ def test_verdict_set_is_byte_identical_with_extra_methods(base):
     a = sn.sensitivity(one, 11, 400)
     b = sn.sensitivity(more, 11, 400)
     assert dumps(a["verdict_set"]["x"]) == dumps(b["verdict_set"]["x"])
-    assert a["verdict_set"]["x"]["members"] == sorted([m for m in base] + ["x"])
+    assert a["verdict_set"]["x"]["members"] == sorted([m for m in base if base[m]["benchmark"]] + ["x"])
+    assert "hve-core" in a["p_first"]["centred"] and "hve-core" not in a["verdict_set"]["x"]["members"]
     assert "extra-ref" in b["p_first"]["centred"]                     # display set may include it
     assert set(b["verdict_set"]) == {"x", "y"}
 

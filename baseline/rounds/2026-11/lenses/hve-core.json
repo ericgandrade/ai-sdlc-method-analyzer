@@ -1,0 +1,937 @@
+{
+  "L2": {
+    "ceiling": {
+      "C1": {
+        "cites": [
+          "cache:hve-core/docs/getting-started/first-workflow.md:74-78",
+          "cache:hve-core/.github/skills/rpi/rpi-research/SKILL.md:17"
+        ],
+        "conf": "M",
+        "path": "direct phase-skill route of cache:hve-core/docs/getting-started/first-workflow.md (the rpi-research slash command first) or installer route: core load still > 8k (README 970 + getting-started 680 + first-workflow 1,392 + rpi-research SKILL 3,241 + mandatory references/research.md 4,393 = ~10.7k); installer validation scripts cannot count past the failed L3 gate",
+        "s": 2
+      },
+      "C11": {
+        "audit_override": true,
+        "cites": [
+          "cache:hve-core/.github/agents/security/security-planner.agent.md:32,112,120-128",
+          "cache:hve-core/.github/skills/coding-standards/code-review/SKILL.md:44-51",
+          "cache:hve-core/.github/skills/shared/untrusted-content-boundary/SKILL.md"
+        ],
+        "conf": "M",
+        "path": "Security Planner (STRIDE per bucket, OWASP/NIST SSDF attribution) + Code Review with security and sssc vectors (trust boundaries, secrets, dependencies, lockfiles, SHA pinning, provenance) + untrusted-content-boundary; chain composed by the auditor from shipped agents (no single doc ships it). L4 unmet: threat modeling is only user-invoked, never triggered by risk",
+        "s": 3
+      },
+      "C12": {
+        "cites": [
+          "cache:hve-core/.github/skills/project-planning/performance-slo-planner/SKILL.md:15,40-44,74",
+          "cache:hve-core/.github/skills/security/incident-response/SKILL.md"
+        ],
+        "conf": "M",
+        "path": "performance-slo-planner (SLO/observability planning) and incident-response (opt-in) are not a release checklist or deployment guidance; same reading as F25=0/F26=1",
+        "s": 1
+      },
+      "C13": {
+        "cites": [
+          "cache:hve-core/scripts/linting/agent-cold-start-budgets.json",
+          "cache:hve-core/package.json:55,57",
+          "cache:hve-core/.github/agents/project-planning/prd-builder.agent.md:32,202-203",
+          "cache:hve-core/docs/contributing/custom-agents.md:340"
+        ],
+        "conf": "L",
+        "path": "planner chain (BRD/PRD/security planners) has cold-start byte budgets (cache:hve-core/scripts/linting/agent-cold-start-budgets.json, checked only by local npm run lint:cold-start, not in any workflow), resume after summarization and single-source rules; role-based context rules not found and the RPI delivery leg has no budget, so L4 not sustained on one coherent path (4 contestable)",
+        "s": 3
+      },
+      "C16": {
+        "cites": [
+          "cache:hve-core/.github/skills/rpi/rpi-refine/references/refinement.md:44,52"
+        ],
+        "conf": "M",
+        "path": "no retrospective or lessons file on any shipped path; incident postmortem counts in C12/F26",
+        "s": 1
+      },
+      "C2": {
+        "audit_override": true,
+        "cites": [
+          "cache:hve-core/.github/agents/project-planning/subagents/brd-quality-reviewer.agent.md:1-12",
+          "cache:hve-core/.github/agents/project-planning/brd-builder.agent.md:65",
+          "cache:hve-core/.github/skills/project-planning/requirements-author/SKILL.md:140-200",
+          "cache:hve-core/.github/skills/project-planning/requirements-author/templates/brd/brd-frontmatter-overlay.md:36-42,201",
+          "cache:hve-core/.github/skills/project-planning/requirements-author/references/brd/requirements-quality-rubric.md:42",
+          "cache:hve-core/.github/skills/rpi/rpi-implement/SKILL.md:26-27"
+        ],
+        "conf": "M",
+        "path": "BRD Builder (requirements-author BRD lifecycle) -> RPI: read-only BRD Quality Reviewer subagent grades the draft against ISO 29148 with blocking thresholds on unambiguous/verifiable; semver revisions (0.x.y draft, 1.0.0 at signoff) with revision-rationale table and supersession lineage; RPI plan cites BRD IDs and rpi-implement adds a Business Alignment entry and pauses dependent work when a cited requirement changes. L5 unmet: no script or schema validates the spec (rubric applied by a subagent)",
+        "s": 4
+      },
+      "C3": {
+        "cites": [
+          "cache:hve-core/.github/instructions/coding-standards/python-tests.instructions.md",
+          "cache:hve-core/.github/instructions/coding-standards/rust/rust-tests.instructions.md:69",
+          "cache:hve-core/.github/skills/rpi/rpi-implement/SKILL.md:28"
+        ],
+        "conf": "M",
+        "path": "no shipped path adds test-first or a per-task test obligation; language test instructions (python-tests, csharp-tests, rust-tests, pester) are style rules for test code, not obligations",
+        "s": 2
+      },
+      "C5": {
+        "audit_override": true,
+        "cites": [
+          "cache:hve-core/.github/skills/coding-standards/code-review/SKILL.md:26-30,70,90,97,73-76",
+          "cache:hve-core/.github/skills/coding-standards/code-review/references/review-contract.md:165-200",
+          "cache:hve-core/.github/skills/coding-standards/code-review/references/functional.md:21"
+        ],
+        "conf": "M",
+        "path": "Code Review agent/skill (opt-in) on a PR snapshot. Independence: multi-area changes fan out to general-purpose tasks that 'receive no parent custom instructions' (the normal case for 5-20 files), or a separate Code Review chat; switching agents inside the authoring chat is not independent, and small diffs run inline. Functional+standards+readiness by default, security/sssc vectors on request; severity scale; any retained Critical/High -> request_changes; (a) parallel tasks with merge and dedup; (b) every finding verified against anchors and dispositioned accepted/disputed/deferred/rejected with reasons. L5 unmet: no anti-sycophancy rule for the reviewer (c) and no scoped re-review after fixes (d)",
+        "s": 4
+      },
+      "C9": {
+        "cites": [
+          "cache:hve-core/.github/skills/project-planning/requirements-author/SKILL.md:155-160",
+          "cache:hve-core/.github/skills/hve-core/pull-request/SKILL.md:50,76"
+        ],
+        "conf": "M",
+        "path": "BRD -> PRD -> RPI chain adds FR-to-AC coverage, but no shipped path links requirement IDs to the release (pull-request skill links issues/work items only)",
+        "s": 3
+      }
+    },
+    "not_selected_notes": "Mechanical scan of the Scores rationale column and JSON first_unmet of R-H1 and R-H2 (union) for {opt-in, optional, default path/default-path, route, off the default path, cap/capped at 2}. 'RPI path'/'delivery path' alone is not a listed term: C8 (R-H2 'on the RPI path') not selected, and C8 is evaluated as offered anyway (stays 2). C4, C6, C7, C10, C14, C15 matched no term and keep L1. C10 note: BRD Govern records approvers, timestamps and a SHA-256 of the signed-off BRD (requirements-author/SKILL.md:155-160), which could lift C10 on that path, but the cell is not selected by rule.",
+    "selected_cells": [
+      {
+        "c": "C1",
+        "card": "R-H2",
+        "default": 2,
+        "reason_quote": "R-H2: 'The installer's validation scripts are opt-in and not on the README route'"
+      },
+      {
+        "c": "C2",
+        "card": "R-H1,R-H2",
+        "default": 3,
+        "reason_quote": "R-H1: 'L3: on the default path (plan never skipped)'; R-H2: 'L3: the default-path plan carries FR ... and NFR'"
+      },
+      {
+        "c": "C3",
+        "card": "R-H1,R-H2",
+        "default": 2,
+        "reason_quote": "R-H1: 'the default build path has neither test-first nor an explicit per-task test obligation; tests appear only as optional plan detail'; R-H2: same 'default build path'"
+      },
+      {
+        "c": "C5",
+        "card": "R-H1,R-H2",
+        "default": 2,
+        "reason_quote": "R-H1: 'independent helper lanes are optional ... security vectors are explicit opt-in in code-review'; R-H2: 'no independent-context review on the default path ... the Code Review agent is a separate opt-in'"
+      },
+      {
+        "c": "C9",
+        "card": "R-H1,R-H2",
+        "default": 3,
+        "reason_quote": "R-H1: 'in default-path artifacts'; R-H2: 'all in default-path artifacts'"
+      },
+      {
+        "c": "C11",
+        "card": "R-H1,R-H2",
+        "default": 2,
+        "reason_quote": "R-H1: 'extensive security skills and reviewers exist but are opt-in'; R-H2: 'full security planning and review agents and skills ship but are opt-in'"
+      },
+      {
+        "c": "C12",
+        "card": "R-H1,R-H2",
+        "default": 1,
+        "reason_quote": "R-H1: 'mentioned in opt-in skills'; R-H2 first_unmet: 'opt-in ops skills only'"
+      },
+      {
+        "c": "C13",
+        "card": "R-H2",
+        "default": 3,
+        "reason_quote": "R-H2: 'The 500-line/5,000-token guidance sits in the opt-in hve-builder authoring skill'"
+      },
+      {
+        "c": "C16",
+        "card": "R-H2",
+        "default": 1,
+        "reason_quote": "R-H2: 'the default-path refinement review names future-mistake prevention'"
+      }
+    ]
+  },
+  "L3": {
+    "conf": "M",
+    "evidence": [
+      {
+        "cite": "cache:hve-core/.github/agents/hve-core/rpi-agent.agent.md:11 (RPI Agent preloads rpi; resumable session through all phases)",
+        "level": "A3"
+      },
+      {
+        "cite": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:47-48,58-63 (automatic modes 'Handle it end to end' / 'Keep going': automatic progression through Review without routine approvals)",
+        "level": "A3"
+      },
+      {
+        "cite": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:170,175,204 (automatic mode moves through every eligible phase without ending the turn; single-pass completion does not stop the session; follow-up loops continue)",
+        "level": "A3"
+      },
+      {
+        "cite": "cache:hve-core/.github/skills/rpi/rpi-implement/SKILL.md:22 (works through all eligible Pxx-Txx tasks in plan order, checks each marker, no per-task human approval; parallel subagents for independent tasks)",
+        "level": "A3"
+      },
+      {
+        "cite": "cache:hve-core/.github/skills/rpi/rpi-plan-critique/SKILL.md:21 + rpi-plan-critique/references/lens-assessment.md:31 (multi-phase plan: lenses dispatched to RPI Plan Critic subagents in one parallel batch)",
+        "level": "A3"
+      },
+      {
+        "cite": "cache:hve-core/.github/agents/hve-core/subagents/rpi-plan-critic.agent.md:26-33, rpi-researcher.agent.md:29-36, rpi-reviewer.agent.md:27-34 (fresh subagents with explicit brief/inputs)",
+        "level": "A3"
+      },
+      {
+        "cite": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:69-91,158-163 (persisted state JSON and two-write transition protocol, resume) - supports A4 state/resume but no runner",
+        "level": "A3"
+      }
+    ],
+    "first_unmet": "A4: no shipped outer runner opens a fresh session per task. Multi-session coordination is delegated to a host 'Project coordinator' (rpi/SKILL.md:201,233-234; code-review/SKILL.md:122) that HVE Core does not ship; persisted state/resume exist (rpi/SKILL.md:69,158-163) but resume is user/conversation-initiated. Subagent dispatch is conditional ('no phase requires a subagent', rpi/SKILL.md:191) and automatic mode is a user choice at intake (rpi/SKILL.md:45-50), hence conf Medium. cache:hve-core/.github/workflows/issue-implement.md is an issue-to-implementation agentic workflow, but it is repo automation outside the shipped boundary (workflows count only for F30/F31), so it does not support A4.",
+    "level": "A3"
+  },
+  "L4": {
+    "F1": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-research/SKILL.md:23,38; cache:hve-core/.github/skills/rpi/rpi/SKILL.md:45-50; cache:hve-core/.github/agents/project-planning/prd-builder.agent.md (opt-in)",
+      "v": 1,
+      "why": "Research intake establishes scope/questions and asks via ask_user only when an answer would materially change research (user-owned modes); agent-owned automatic mode asks nothing. No mandatory structured interview on R's path; structured interviews live in opt-in PRD/BRD builders."
+    },
+    "F10": {
+      "cite": "cache:hve-core/.github/skills/root-cause-analysis/root-cause-analysis/SKILL.md:3",
+      "v": 1,
+      "why": "Structured root-cause analysis skill (falsifiable hypotheses, tests against evidence) exists but is opt-in and not wired into rpi-implement."
+    },
+    "F11": {
+      "cite": "cache:hve-core/.github/agents/hve-core/subagents/rpi-researcher.agent.md:2-3; rpi-plan-critic.agent.md:2-3; rpi-reviewer.agent.md:2-3; cache:hve-core/.github/agents/security/security-reviewer.agent.md:2",
+      "v": 2,
+      "why": "Role-specialized agents: RPI Researcher, RPI Plan Critic and RPI Reviewer on the RPI path, plus many domain agents (security, privacy, ADR, PRD)."
+    },
+    "F12": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-plan-critique/SKILL.md:21; cache:hve-core/.github/skills/rpi/rpi-plan-critique/references/lens-assessment.md:31-38; cache:hve-core/.github/agents/hve-core/subagents/rpi-plan-critic.agent.md:26-33; cache:hve-core/.github/skills/rpi/rpi/SKILL.md:191",
+      "v": 2,
+      "why": "Subagents receive explicit assignment briefs (lens, plan, scope, evidence, depth, severity scale) and return candidates only; with default Subagent use=auto a multi-phase plan's critique dispatches them."
+    },
+    "F13": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-implement/SKILL.md:28; cache:hve-core/.github/skills/rpi/rpi-implement/templates/changes-log.md:34,69; cache:hve-core/.github/skills/rpi/rpi/SKILL.md:224; cache:hve-core/.github/skills/rpi/rpi-review/templates/review-log.md:62-64",
+      "v": 2,
+      "why": "Implement runs the checks the task names and records passed/failed/skipped/unavailable per entry; session completion requires current validation and evidence invalidated by later changes cannot establish completion; review records validation commands."
+    },
+    "F14": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:202; cache:hve-core/.github/skills/rpi/rpi-review/references/review.md:41-47; cache:hve-core/.github/skills/rpi/rpi-refine/SKILL.md:25",
+      "v": 1,
+      "why": "rpi-review and rpi-refine run in the main (authoring) agent; RPI Reviewer helper lanes are optional ('A subagent is never required'); a fresh-context review session exists only when a host Project coordinator delegates it (rpi/SKILL.md:201)."
+    },
+    "F15": {
+      "audit_override": true,
+      "cite": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:202 (rpi-review and rpi-refine both activated in the main agent); cache:hve-core/.github/skills/rpi/rpi-refine/references/refinement.md:54-56 (the main agent owns and performs all four lenses; do not delegate whole lenses); cache:hve-core/.github/skills/rpi/rpi/SKILL.md:221 (Follow-up merges duplicates across both records); cache:hve-core/.github/skills/rpi/rpi-plan-critique/references/lens-assessment.md:9-17,31 (parallel lenses only on the plan)",
+      "v": 1,
+      "why": "Audit reading (see audits/hve-core.json): On the diff, R's path runs two sequential passes in the authoring agent (acceptance, then a single four-lens refinement pass) with a later dedup; the parallel lenses with consolidation exist only in plan critique. Common rules: F15=1 when lenses run only on the spec; a single multi-category pass is not multiple lenses (OpenSpec audit); Superpowers' two sequential reviewers without merge got 0. The Follow-up merge earns partial credit, not 2."
+    },
+    "F16": {
+      "cite": "cache:hve-core/.github/agents/security/security-reviewer.agent.md:2-3; cache:hve-core/.github/skills/project-planning/security-planning/SKILL.md:3",
+      "v": 1,
+      "why": "Security review and STRIDE threat modeling exist as opt-in agents/skills; RPI path only preserves security guards in refine (rpi-refine/SKILL.md:59) and has a generic Risk lens."
+    },
+    "F17": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-plan/SKILL.md:47; cache:hve-core/.github/skills/rpi/rpi/SKILL.md:23,148,176; cache:hve-core/.github/skills/rpi/rpi-plan/references/planning.md:215",
+      "v": 1,
+      "why": "Numeric caps on loop stages (at most one critique per plan; one full review per task, later loops skip or run surface) with defined action, but the implement-review-follow-up loop has only a no-progress breaker; planning.md:215 states the stop 'needs no attempt count'."
+    },
+    "F18": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:201,233-235",
+      "v": 1,
+      "why": "Multi-session execution is only documented as a hand-off to a host Project coordinator (send_session_message); no shipped outer loop."
+    },
+    "F19": {
+      "cite": "",
+      "v": 0,
+      "why": "No branch, worktree or sandbox isolation instruction on the RPI path or elsewhere in shipped content (searched worktree, sandbox, new/feature branch); git skills operate on the current branch."
+    },
+    "F2": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-plan/templates/implementation-plan.md:185,191-193; cache:hve-core/.github/skills/rpi/rpi-plan/references/planning.md:72,233; cache:hve-core/.github/skills/rpi/rpi/SKILL.md:139",
+      "v": 2,
+      "why": "Plan (the spec artifact on R's path) requires FR-nnn observable behaviors, NFR-nnn with objective threshold or evaluation condition, and per-task Requirements as checkable binding conditions; automatic session scope records acceptance criteria."
+    },
+    "F20": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:69-91,158-163,183-185",
+      "v": 2,
+      "why": "Per-task state JSON under .copilot-tracking/rpi-sessions with two-write transition persistence and recovery that reconciles saved intent with canonical artifacts; started critique/review records resume."
+    },
+    "F21": {
+      "cite": "cache:hve-core/.github/agents/project-planning/subagents/prd-quality-reviewer.agent.md:4-6; cache:hve-core/.github/agents/hve-core/subagents/rpi-researcher.agent.md:7",
+      "v": 1,
+      "why": "Host-enforced tool lists exist in agent frontmatter (read-only reviewers), but the RPI Agent, Plan Critic and Reviewer declare no tool restriction and RPI Researcher keeps execute/edit; no hooks or sandbox config shipped."
+    },
+    "F22": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:86,140,263; cache:hve-core/.github/skills/rpi/rpi-review/templates/review-log.md:52-58",
+      "v": 1,
+      "why": "Decisions recorded with source (user/agent), owner and evidence (example evidence carries a date), append-only Decision History; no binding to an artifact version/hash for approvals (sha256 only for copied artifacts)."
+    },
+    "F23": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-plan/references/planning.md:72,233; cache:hve-core/.github/skills/rpi/rpi-plan/templates/implementation-plan.md:233; cache:hve-core/.github/skills/rpi/rpi-review/templates/review-log.md:115-117",
+      "v": 1,
+      "why": "FR/NFR IDs traced to Pxx-Txx tasks and review coverage rows; the task-to-test link is only a per-entry validation result, with no test identifiers tied to requirements."
+    },
+    "F24": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-review/templates/review-log.md:41,54; cache:hve-core/.github/skills/rpi/rpi/SKILL.md:259; cache:hve-core/.github/extensions/hve-core/rpi-workflow/README.md:56",
+      "v": 1,
+      "why": "Append-only decision logs and a canvas extension that parses the RPI files and reports source warnings, but no export or validation tool for the audit trail; canvases are experimental."
+    },
+    "F25": {
+      "cite": "",
+      "v": 0,
+      "why": "No release or rollback procedure in shipped content; only a disclaimer mention of rollback triggers in performance-slo-planner/SKILL.md:74."
+    },
+    "F26": {
+      "cite": "cache:hve-core/.github/skills/security/incident-response/SKILL.md:3,146-152",
+      "v": 1,
+      "why": "Opt-in Azure incident-response skill with triage and RCA/postmortem structure (Google SRE format)."
+    },
+    "F27": {
+      "cite": "",
+      "v": 0,
+      "why": "No retrospective that changes instructions or checks; hve-builder edits customizations only on request."
+    },
+    "F28": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:69,184; cache:hve-core/.github/skills/rpi/rpi-research/references/research.md:176",
+      "v": 1,
+      "why": "Session state and artifacts persist and a later conversation can resume the session; research prior-knowledge gate reuses existing artifacts and memory as claims. No dedicated cross-session knowledge base."
+    },
+    "F29": {
+      "cite": "cache:hve-core/docs/getting-started/install.md:12",
+      "v": 0,
+      "why": "Single agent platform: the GitHub Copilot agent harness (VS Code chat and Copilot CLI share it)."
+    },
+    "F3": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-plan/SKILL.md:37-41; cache:hve-core/.github/skills/rpi/rpi-plan-critique/SKILL.md:13,21; cache:hve-core/.github/skills/rpi/rpi-plan-critique/references/lens-assessment.md:9-17",
+      "v": 2,
+      "why": "Independent plan critique runs by default (standard) once the plan is implementation-ready; for multi-phase plans lenses run in fresh RPI Plan Critic subagents; skip only by user/parent direction."
+    },
+    "F30": {
+      "cite": "cache:hve-core/README.md:50-56; cache:hve-core/.github/plugin/marketplace.json:5,15; cache:hve-core/docs/getting-started/install.md:61; cache:hve-core/.github/skills/installer/hve-core-installer",
+      "v": 2,
+      "why": "Versioned plugin marketplace (3.2.2) with install and update commands, plus an installer skill and VS Code extension."
+    },
+    "F31": {
+      "cite": "cache:hve-core/.github/workflows/skill-validation.yml:1; cache:hve-core/.github/workflows/plugin-validation.yml:1; cache:hve-core/.github/workflows/eval-validation.yml:3; cache:hve-core/.github/workflows/frontmatter-validation.yml; cache:hve-core/.github/workflows/agent-conformance.yml",
+      "v": 2,
+      "why": "CI workflows validate skills, plugin manifest, frontmatter, agent conformance and evals."
+    },
+    "F32": {
+      "cite": "cache:hve-core/.github/extensions/hve-core/session-log/README.md:24,51; cache:hve-core/.github/skills/experimental/copilot-otel-metrics",
+      "v": 1,
+      "why": "Session Log canvas shows context usage and tokens around compactions; OTel metrics skill is experimental. Both opt-in/experimental."
+    },
+    "F33": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-plan/references/planning.md:278; cache:hve-core/.github/skills/rpi/rpi/SKILL.md:71",
+      "v": 1,
+      "why": "Only approximate or non-context size limits on R's path: change map 'at most about 10 parts and 4 boxes' (readability) and slug length caps of 40/60 characters (path limits). No numeric context or artifact token budget for the RPI Agent; the lint-enforced cold-start byte budgets cover only planner agents and sit in repo-root scripts/, outside the boundary."
+    },
+    "F34": {
+      "audit_override": true,
+      "cite": "cache:hve-core/evals/agent-behavior/stimuli/rpi-agent.yml:3-60 (RPI Agent routing, task-recovery and default-settings stimuli with graders); cache:hve-core/evals/agent-behavior/expectations/rpi-agent.expectations.yml:1-35; cache:hve-core/evals/baseline-equivalence/README.md:8-16,55-66 (customized RPI Agent vs plain-model baseline on 35 paired probes, comparison-judging contract, 3 trials); cache:hve-core/.github/workflows/eval-validation.yml:388-392,575-614 (Agent Eval Plan + Eval Execute on same-repo PRs, 'Fail job if eval execution failed'); cache:hve-core/.github/workflows/pr-validation.yml:560-574 (eval-validation required, soft-fail false)",
+      "v": 2,
+      "why": "Audit reading (see audits/hve-core.json): The lens excluded repo-root evals/ as outside the shipped boundary, a reason never applied to a benchmark: Addy Osmani (evals/, scripts/run-evals.js in CI) and AI-DLC (tests/ in CI) got F34=2 from repo-level suites; Superpowers got 1 only because its behaviour evals were not at the pin. HVE's suites measure the method's own agents (RPI Agent, Plan Critic, Reviewer, Researcher) and run in PR CI. Caveats: most RPI stimuli are tagged advisory, results are gitignored artifacts (no committed numbers), and the stimuli test routing conformance, not delivery outcomes, so they do not lift C6/C13 L5 (no measured loop efficacy or context-strategy comparison). Confidence M."
+    },
+    "F4": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-implement/references/implementation.md:41-45; cache:hve-core/.github/skills/rpi/rpi-implement/SKILL.md:26-27",
+      "v": 1,
+      "why": "Plan updates during implementation are logged in the changes record (what/why/evidence/decision) with an impact step (pause dependent work for significant changes, reconcile sections, Business Alignment entry), but the plan itself is not versioned (superseded content removed, implementation.md:45) and there is no revision/version identifier."
+    },
+    "F5": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-plan/references/planning.md:229,237; cache:hve-core/.github/skills/rpi/rpi-plan/templates/implementation-plan.md:89,112; cache:hve-core/.github/skills/rpi/rpi-implement/SKILL.md:22",
+      "v": 2,
+      "why": "Every phase and task has a Dependencies block; implementation starts with the first dependency-ready item and keeps dependent work in sequence."
+    },
+    "F6": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-plan/references/planning.md:70,252; cache:hve-core/.github/agents/project-planning/adr-creation.agent.md; cache:hve-core/.github/skills/project-planning/adr-author",
+      "v": 1,
+      "why": "Default path records decisions as D-rows (status, owner, rationale, evidence, impact) inside the tracking plan and cites existing ADRs; authoring an ADR is opt-in (ADR Creator agent / adr-author skill). Tracking folder is advised to be gitignored (cache:hve-core/docs/getting-started/install.md:12), so the default decision log is not a durable team ADR."
+    },
+    "F7": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-research/SKILL.md:15,51,89",
+      "v": 2,
+      "why": "Research on R's default path investigates the existing codebase with stable C# evidence IDs (workspace path + heading/symbol) across three waves before planning."
+    },
+    "F8": {
+      "cite": "cache:hve-core/.github/skills/rpi/rpi-research/SKILL.md:43-47; cache:hve-core/.github/skills/rpi/rpi/SKILL.md:148; cache:hve-core/.github/skills/rpi/rpi-plan/SKILL.md:38",
+      "v": 1,
+      "why": "Depth/posture variants exist (research focused/balanced/expansive with stated triggers; surface review only for 'significant changes' defined by architecture/contract/schema criteria), but there is no size- or risk-based light vs heavy route; the plan explicitly forbids inferring deep critique from size, complexity or risk."
+    },
+    "F9": {
+      "cite": "",
+      "v": 0,
+      "why": "No test-first / failing-test-before-code instruction found in agents, skills or instructions (searched test-first, TDD, red-green, failing test, tests first)."
+    }
+  },
+  "L4_total": 40,
+  "L5": {
+    "T0_root": "cache:hve-core",
+    "T1": [
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/instructions/hve-core/copilot-tracking.instructions.md",
+        "why": "applyTo .copilot-tracking/research|plans|changes|reviews|rpi-sessions/** (line 3); R's path writes these artifacts; also named in rpi-research/SKILL.md:17"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/instructions/hve-core/copilot-tracking-location.instructions.md",
+        "why": "applyTo **/.copilot-tracking/** (line 3)"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/instructions/hve-core/licensing-posture.instructions.md",
+        "why": "applyTo **/skills/**, **/.copilot-tracking/** (line 3)"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/instructions/hve-core/markdown.instructions.md",
+        "why": "applyTo **/*.md (line 3); every RPI artifact is Markdown"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/instructions/hve-core/writing-style.instructions.md",
+        "why": "applyTo **/*.md (line 3)"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/instructions/shared/telemetry-overlay.instructions.md",
+        "why": "applyTo includes **/.copilot-tracking/changes/** (line 3); rpi-implement writes the changes record"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/accessibility/accessibility/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/coding-standards/code-review/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/coding-standards/hve-artifact-authoring/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/coding-standards/python-foundational/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/data-science-engineering/analysis-authoring/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/data-science-engineering/data-catalog/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/data-science-engineering/data-science-engineering-foundation/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/data-science-engineering/dataops/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/data-science-engineering/evaluation-design/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/data-science-engineering/feasibility/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/data-science-engineering/ml-experimentation/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/design-thinking/demo-setup/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/design-thinking/dt-coaching-foundation/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/design-thinking/dt-curriculum/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/design-thinking/dt-figma-export/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/design-thinking/dt-methods/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/design-thinking/dt-rpi-integration/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/design-thinking/ux-artifacts/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/design-thinking/ux-coaching/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/engagement-reporting/engagement-report-conventions/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/engagement-reporting/engagement-reporting/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/experimental/customer-card-render/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/experimental/demo-video/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/experimental/hve-demo-material/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/experimental/hve-slides/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/experimental/mural/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/experimental/tts-voiceover/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/experimental/video-to-gif/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/experimental/vscode-playwright/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/hve-core/architecture-diagrams/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/hve-core/c4-architecture/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/hve-core/documentation/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/hve-core/hve-builder/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/hve-core/pull-request/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/hve-core/vally-tests/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/installer/hve-core-installer/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/adr-author/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/architecture-review/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/backlog-execute/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/backlog-management/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/backlog-plan/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/experiment-design/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/functional-planner/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/gitlab/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/jira/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/outcome-hypothesis/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/performance-slo-planner/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/privacy-by-design/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/privacy-standards/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/proposal-response/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/rai-planner/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/requirements-author/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/project-planning/security-planning/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rai/rai-standards/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/root-cause-analysis/causal-evidence-likelihood/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/root-cause-analysis/root-cause-analysis/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/root-cause-analysis/statistical-hypothesis-testing/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-challenger/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-implement/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-plan/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-plan-critique/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-refine/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-research/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-review/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-walkthrough/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/gh-code-scanning/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/mcsb/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/owasp-agentic/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/owasp-cicd/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/owasp-infrastructure/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/owasp-llm/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/owasp-mcp/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/owasp-top-10/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/secure-by-design/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/security-reviewer-formats/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/supply-chain-security/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/security/vex/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/shared/backlog-templates/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/shared/disclaimer-language/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/shared/planner-identity/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/shared/pr-reference/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/shared/telemetry-foundations/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      },
+      {
+        "frontmatter_only": true,
+        "path": "cache:hve-core/.github/skills/shared/untrusted-content-boundary/SKILL.md",
+        "why": "Copilot reads name+description of every SKILL.md at startup (cache:hve-core/docs/contributing/skills.md:547,553)"
+      }
+    ],
+    "T2": [
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/agents/hve-core/rpi-agent.agent.md",
+        "why": "Entry: cache:hve-core/README.md:58 'Select RPI Agent from the agent picker'"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md",
+        "why": "rpi-agent.agent.md:5-6 skills: [rpi]; Copilot injects preloaded SKILL.md body at session start (cache:hve-core/docs/customization/custom-agents.md:335)"
+      }
+    ],
+    "T3": [
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-research/SKILL.md",
+        "why": "rpi/SKILL.md:191,195 activate rpi-research when Research is eligible"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-research/references/research.md",
+        "why": "rpi-research/SKILL.md:17 'Read references/research.md'"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-research/templates/research.md",
+        "why": "rpi-research/SKILL.md:17 primary-artifact skeleton"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-plan/SKILL.md",
+        "why": "rpi/SKILL.md:196 activate rpi-plan (plan never skipped, rpi/SKILL.md:22)"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-plan/references/planning.md",
+        "why": "rpi-plan/SKILL.md:15 'Read references/planning.md'"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-plan/templates/implementation-plan.md",
+        "why": "rpi-plan/SKILL.md:26 single planning artifact"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-plan-critique/SKILL.md",
+        "why": "rpi-plan/SKILL.md:37,41 critique runs by default (standard)"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-plan-critique/references/lens-assessment.md",
+        "why": "rpi-plan-critique/SKILL.md:20 'following references/lens-assessment.md'"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-plan-critique/templates/plan-critique.md",
+        "why": "rpi-plan-critique/SKILL.md:19,29 critique record template"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/agents/hve-core/subagents/rpi-plan-critic.agent.md",
+        "why": "rpi-plan-critique/SKILL.md:21 multi-phase plan + dispatch tool + Subagent use=auto (rpi/SKILL.md:142) dispatches lenses to RPI Plan Critic"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-implement/SKILL.md",
+        "why": "rpi/SKILL.md:197 activate rpi-implement"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-implement/references/implementation.md",
+        "why": "rpi-implement/SKILL.md:21,23,58"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-implement/templates/changes-log.md",
+        "why": "rpi-implement/SKILL.md:20"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-review/SKILL.md",
+        "why": "rpi/SKILL.md:148,202 Review step default 'run' executes rpi-review"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-review/references/review.md",
+        "why": "rpi-review/SKILL.md:15 'Read references/review.md'"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-review/templates/review-log.md",
+        "why": "rpi-review/SKILL.md:15,23"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-refine/SKILL.md",
+        "why": "rpi/SKILL.md:148,202 Review step default 'run' executes rpi-refine"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-refine/references/refinement.md",
+        "why": "rpi-refine/SKILL.md:15 'Read references/refinement.md'"
+      },
+      {
+        "frontmatter_only": false,
+        "path": "cache:hve-core/.github/skills/rpi/rpi-refine/templates/refinement-log.md",
+        "why": "rpi-refine/SKILL.md:15,23"
+      }
+    ],
+    "notes": "Host GitHub Copilot (agent harness: VS Code chat / Copilot CLI). T1 instructions: only shipped rules (cache:hve-core/plugin.json 'rules') whose applyTo matches files R's default path writes (.copilot-tracking/** Markdown); Copilot applies applyTo instructions once a matching file is read or edited (cache:hve-core/docs/contributing/custom-agents.md:340). Language-specific coding-standards instructions (e.g. typescript-doc-comments **/*.ts, python-* **/*.py, csharp **/*.cs) would also load but are excluded because R does not fix a language. cache:hve-core/.github/copilot-instructions.md is the hve-core repo's own file, not in cache:hve-core/plugin.json and not copied by the installer, so it is excluded. All shipped instructions declare applyTo (none always-inlined). T1 skill descriptions: the 84 cache:hve-core/plugin.json skills without disable-model-invocation: true (95 minus 11; the list has 84), frontmatter_only; the 11 with that flag are excluded because they get no semantic loading (cache:hve-core/docs/contributing/skills.md:202-207). Agent descriptions are not included: cache:hve-core/docs/contributing/custom-agents.md:253-258 implies agents without disable-model-invocation can be invoked as subagents, but the source never states that Copilot preloads agent descriptions, so this stays ambiguous and is excluded (possible undercount). T3 excludes conditional reads: rpi-review/references/business-alignment.md (only when tasks cite BRD/PRD/ADR, rpi-review/SKILL.md:24), optional helper subagents RPI Researcher and RPI Reviewer (rpi-research/SKILL.md:50, review.md:41), domain skills activated by description match, and the RPI Workflow canvas extension (non-blocking, experimental). copilot-tracking.instructions.md is counted once in T1 although rpi-research/SKILL.md:17 also names it."
+  },
+  "evidence_limit": "I",
+  "host": "GitHub Copilot",
+  "method": "hve-core",
+  "name": "Microsoft HVE Core",
+  "notes": "Default route for R: RPI Agent (cache:hve-core/README.md:58; rpi-agent.agent.md) preloading the rpi skill; the source shows no other default. Mode is chosen at intake (rpi/SKILL.md:45-50); L4 values judge mechanisms met on that route regardless of mode, with automatic-only behavior treated as opt-in where it matters. Shipped boundary = cache:hve-core/plugin.json content (cache:hve-core/.github/agents, cache:hve-core/.github/skills, cache:hve-core/.github/instructions, cache:hve-core/.github/extensions/hve-core; there is no .github/prompts directory and extension/ holds only packaging files); installer, marketplace and cache:hve-core/.github/workflows used only for F30/F31; repo-root evals/, scripts/ and cache:hve-core/package.json are outside the boundary and do not score. Read-only evaluation; no scripts executed. L4 total 40/68 after the audit (F15 2 -> 1, F34 0 -> 2): the audit counted the repo-root evals/ suites, which run in pull-request CI, for F34 only, the same reading applied to the benchmarks; they lift no L1 cell.",
+  "pin": "5e9d0dbb195cdbf4390c1d2d879756145f547d64",
+  "round": "2026-11"
+}

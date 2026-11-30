@@ -15,6 +15,7 @@ RID = "20261127-101500-tiny"
 C = [f"C{i}" for i in range(1, 17)]
 VEC = [2, 3, 3, 3, 2, 2, 2, 1, 2, 2, 2, 1, 3, 2, 3, 1]
 
+ADDITIONAL = ["hve-core"]   # scored additional references in the shipped round
 A2 = {  # Appendix A.2: baseline, equal, startup, regulated, autonomous
     "ai-dlc": (68.6, 66.2, 67.4, 68.4, 72.0), "agile-v": (67.0, 66.2, 68.0, 65.6, 67.4),
     "bmad": (66.8, 65.0, 68.8, 65.2, 67.8), "addyosmani": (57.6, 55.0, 60.2, 54.6, 57.2),
@@ -58,7 +59,8 @@ def assessed_run(rid=RID, vector=VEC, design=False, r=None, calibration_drift=Fa
 
 def test_baseline_reproduces_appendix_a2_for_every_profile(tmp_path):
     res = cons.consolidate(out_dir=tmp_path)
-    assert sorted(res) == sorted(A2)
+    assert sorted(res) == sorted(list(A2) + ADDITIONAL)
+    assert sorted(m for m, e in res.items() if e["benchmark"]) == sorted(A2)
     for slug, row in A2.items():
         assert tuple(res[slug]["L1"][p] for p in PROFILE_ORDER) == row, slug
     assert read_json(tmp_path / "results.json") == res
@@ -107,7 +109,7 @@ def test_design_only_fixture_ra_gap():
 def test_target_fields_and_cross_round_without_a_reproduction_record():
     assessed_run()
     res = cons.consolidate(RID)
-    assert set(res) == set(A2) | {"tiny"}
+    assert set(res) == set(A2) | set(ADDITIONAL) | {"tiny"}
     e = res["tiny"]
     assert e["role"] == "target" and e["benchmark"] is False and e["run"] == RID
     assert e["comparison"] == "cross-round"

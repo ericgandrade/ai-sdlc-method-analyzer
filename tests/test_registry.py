@@ -8,7 +8,7 @@ NINE = ["ai-dlc", "agile-v", "bmad", "addyosmani", "superpowers", "kiro", "mattp
 
 
 def test_counts():
-    assert len(REG["references"]) == 11
+    assert len(REG["references"]) == 12
     assert len(REG["variants"]) == 3
     assert all(e["status"] in ("scored", "to-score") for e in REG["references"])
 
@@ -17,6 +17,16 @@ def test_benchmark_set():
     assert benchmark_slugs(REG) == NINE
     assert BY["gsd"]["benchmark"] is False and BY["ralph"]["benchmark"] is False
     assert BY["gsd"]["status"] == BY["ralph"]["status"] == "to-score"
+
+
+def test_hve_core_scored_additional_reference():
+    e = BY["hve-core"]
+    assert e["benchmark"] is False and e["baseline"] is True and e["status"] == "scored"
+    assert e["pin"] == "5e9d0dbb195cdbf4390c1d2d879756145f547d64"
+    assert e["licence"] == e["licence_api"] == "MIT" and e["host"] == "GitHub Copilot" and e["type"] == "open"
+    assert e["publisher"] == "Microsoft"
+    # a non-null conflict makes `state init` refuse the slug for good, so the vendor disclosure lives in notes
+    assert e["conflict"] is None and "the scorer model vendor does not publish it" in e["notes"]
 
 
 def test_conflict_variant():

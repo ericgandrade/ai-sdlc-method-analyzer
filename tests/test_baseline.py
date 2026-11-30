@@ -15,6 +15,8 @@ from engine.registry import entries, load_registry, validate
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ROUNDS = baseline.rounds(ROOT)
 NINE = ["ai-dlc", "agile-v", "bmad", "addyosmani", "superpowers", "kiro", "mattpocock", "spec-kit", "openspec"]
+ADDITIONAL = ["hve-core"]          # scored additional references (benchmark: false), outside verdicts
+ALL = NINE + ADDITIONAL
 
 A1 = {  # Appendix A.1: reconciled vectors, recorded U, scorers
     "ai-dlc": ([2, 4, 3, 5, 4, 4, 3, 4, 3, 3, 2, 3, 5, 3, 2, 3], 3.1, ["S-B", "S-C"]),
@@ -55,10 +57,13 @@ def test_current_round_exists():
 
 @pytest.mark.parametrize("r", ROUNDS)
 def test_nine_slugs(r):
-    assert sorted(load(r, "l1.json")) == sorted(NINE)
-    assert sorted(p.stem for p in (rd(r) / "lenses").glob("*.json")) == sorted(NINE)
-    assert sorted(p.stem for p in (rd(r) / "audits").glob("*.json")) == sorted(NINE)
-    assert sorted(p.name for p in (rd(r) / "scorecards").iterdir()) == sorted(NINE)
+    assert sorted(load(r, "l1.json")) == sorted(ALL)
+    assert sorted(p.stem for p in (rd(r) / "lenses").glob("*.json")) == sorted(ALL)
+    assert sorted(p.stem for p in (rd(r) / "audits").glob("*.json")) == sorted(ALL)
+    assert sorted(p.name for p in (rd(r) / "scorecards").iterdir()) == sorted(ALL)
+    reg = {e["slug"]: e for e in entries(load_registry(ROOT))}
+    assert sorted(s for s in load(r, "l1.json") if reg[s]["benchmark"]) == sorted(NINE)
+    assert all(reg[s]["benchmark"] is False and reg[s]["status"] == "scored" for s in ADDITIONAL)
 
 
 @pytest.mark.parametrize("r", ROUNDS)
@@ -74,7 +79,7 @@ def test_l1_vectors_and_u(r):
 @pytest.mark.parametrize("r", ROUNDS)
 def test_pairs_match_scorecards(r):
     l1 = load(r, "l1.json")
-    for slug in NINE:
+    for slug in ALL:
         a, b = (load(r, f"scorecards/{slug}/{s}.json") for s in l1[slug]["scorers"])
         assert l1[slug]["pairs"] == [[a["scores"][f"C{i}"]["s"], b["scores"][f"C{i}"]["s"]] for i in range(1, 17)]
         for card in (a, b):
@@ -234,3 +239,64 @@ def test_promote_refuses_without_lens_audit(tmp_path, monkeypatch):
     with pytest.raises(baseline.PromoteError) as e:
         baseline.promote(rid, root)
     assert e.value.code == 3
+
+
+# ---------------------------------------------------------------- additional references (benchmark: false)
+
+HVE = {"scores": [2, 3, 2, 2, 2, 4, 3, 2, 3, 2, 2, 1, 3, 2, 2, 1], "U": 3.2, "scorers": ["R-H1", "R-H2"],
+       "L1": {"baseline": 45.4, "equal": 45.0, "startup": 45.4, "regulated": 44.8, "autonomous": 48.8},
+       "L2": 51.4, "L3": "A3", "L4_points": 40, "L4_coverage": 59,
+       "L5": {"T1": 19809, "T2": 9941, "T3": 57794, "T0": 4363212}, "rank": 6}
+
+
+def _derived(r, name):
+    return load(r, f"derived/{name}.json")
+
+
+@pytest.mark.parametrize("r", ROUNDS)
+def test_hve_core_scored_values(r):
+    from engine import consolidate
+    row = load(r, "l1.json")["hve-core"]
+    assert row["scores"] == HVE["scores"] and row["U_recorded"] == HVE["U"] and row["scorers"] == HVE["scorers"]
+    assert row["pairs"] == [[s, s] for s in HVE["scores"]]           # the two scorers gave identical vectors
+    assert consolidate.totals(row["scores"]) == HVE["L1"]
+    assert load(r, "lenses/hve-core.json")["pin"] == load(r, "MANIFEST.json")["pins"]["hve-core"]
+    e = _derived(r, "results")["hve-core"]
+    assert e["role"] == "reference" and e["benchmark"] is False
+    assert e["L1"] == HVE["L1"] and e["U"]["baseline"] == HVE["U"]
+    assert e["L2"]["baseline"] == HVE["L2"] and e["L3"] == HVE["L3"]
+    assert e["L4_points"] == HVE["L4_points"] and e["L4_coverage"] == HVE["L4_coverage"]
+    assert {k: e["L5"][k] for k in HVE["L5"]} == HVE["L5"] and e["L5"]["comparable"]
+    rank = {x["slug"]: x["rank"] for x in _derived(r, "ranking")["profiles"]["baseline"]}
+    assert rank["hve-core"] == HVE["rank"] and len(rank) == len(ALL)
+
+
+@pytest.mark.parametrize("r", ROUNDS)
+def test_additional_reference_stays_outside_verdicts(r):
+    """Medians, best values, S4 and the verdict set (#47) are the same with and without hve-core."""
+    import copy
+    from engine import consolidate, rank, sensitivity, superiority
+    from engine.jsonio import dumps
+    full = _derived(r, "results")
+    nine = {k: v for k, v in full.items() if k not in ADDITIONAL}
+    assert sorted(nine) == sorted(NINE)
+    x = copy.deepcopy(full["bmad"])
+    x.update(role="target", benchmark=False, name="x", comparison="same-round", reliability={"alpha": 0.9},
+             redteam={"completed": True, "open_contests": 0})
+    with_x, nine_x = dict(full, x=x), dict(nine, x=x)
+    ra, rb = rank.rank(with_x), rank.rank(nine_x)
+    for k in ("benchmark_set", "median_refs", "best_refs", "leaders_criterion", "leaders_group"):
+        assert ra[k] == rb[k], k
+    assert "hve-core" not in ra["benchmark_set"] and ra["weakest_vs_median"]["x"] == rb["weakest_vs_median"]["x"]
+    shipped = _derived(r, "ranking")
+    assert shipped["median_refs"] == rb["median_refs"] and shipped["best_refs"] == rb["best_refs"]
+    va = sensitivity.verdict_set(with_x, "x", 20261127, 500)
+    vb = sensitivity.verdict_set(nine_x, "x", 20261127, 500)
+    assert dumps(va) == dumps(vb) and "hve-core" not in va["members"]
+    sa = {"verdict_set": {"x": va}}
+    sb = {"verdict_set": {"x": vb}}
+    assert superiority.evaluate(with_x, ra, sa, "x") == superiority.evaluate(nine_x, rb, sb, "x")
+    refs = dict(superiority.verdict_refs(full), **{"hve-core": {"s": full["hve-core"]["L1_scores"], "U": full["hve-core"]["U"]}})
+    assert superiority.evaluate(with_x, ra, sa, "x", refs=refs)["verdict"] == "none"
+    # the nine benchmark entries of results.json are what consolidate gives without the additional reference
+    assert {k: full[k] for k in NINE} == consolidate.reference_entries(ROOT, r, include=NINE)

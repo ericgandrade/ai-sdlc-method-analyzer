@@ -26,7 +26,7 @@ def test_notices_list_every_registry_entry_and_licence():
     reg = miniyaml.load(str(ROOT / "references" / "registry.yaml"))
     notices = _text("THIRD_PARTY_NOTICES.md")
     entries = reg["references"] + reg["variants"]
-    assert len(entries) == 14
+    assert len(entries) == 15
     for e in entries:
         assert f'`{e["slug"]}`' in notices, e["slug"]
         assert e["licence"] in notices, e["slug"]

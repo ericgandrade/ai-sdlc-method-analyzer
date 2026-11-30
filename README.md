@@ -278,7 +278,7 @@ When citing a score, name the round (`2026-11`), the reference pin and the metho
 - Integer anchors are coarse.
 - Scorers are AI agents. Isolation, calibration, agreement statistics and a red team reduce, but do not remove, shared bias.
 - Isolation is prompt-only outside Claude Code: other hosts do not run the guard hook.
-- **U_recorded.** For references, U under the baseline profile is the value the reference round recorded. Recomputing it from the shipped scorecards reproduces 6 of 9; it differs for ai-dlc (3.8 against 3.1), bmad (2.9 against 2.7) and openspec (2.7 against 2.6).
+- **U_recorded.** For references, U under the baseline profile is the value the reference round recorded. Recomputing it from the shipped scorecards reproduces 6 of the 9 benchmarks (and hve-core's 3.2); it differs for ai-dlc (3.8 against 3.1), bmad (2.9 against 2.7) and openspec (2.7 against 2.6).
 - Runtime token consumption is not measured; T0–T3 are a static proxy. Rubric v2 §6 defines the future protocol.
 - Comparisons with additional references and cross-round comparisons carry no superiority verdict.
 - Self-assessments are labelled as such.

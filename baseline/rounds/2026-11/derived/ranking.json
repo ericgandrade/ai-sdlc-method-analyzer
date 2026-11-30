@@ -24,6 +24,12 @@
       "L3": "A2",
       "reading": "assisted"
     },
+    "hve-core": {
+      "C8": 2,
+      "L1": 45.4,
+      "L3": "A3",
+      "reading": "autonomy above protection"
+    },
     "kiro": {
       "C8": 2,
       "L1": 44.4,
@@ -373,6 +379,12 @@
       "margin": 8.2,
       "reading": "technical-tie"
     },
+    "hve-core": {
+      "against": "ai-dlc",
+      "delta": -23.2,
+      "margin": 8.9,
+      "reading": "below"
+    },
     "kiro": {
       "against": "ai-dlc",
       "delta": -24.2,
@@ -430,6 +442,12 @@
         "margin": 9.6,
         "reading": "technical-tie"
       },
+      "hve-core": {
+        "against": "ai-dlc",
+        "delta": -23.2,
+        "margin": 9.8,
+        "reading": "below"
+      },
       "kiro": {
         "against": "ai-dlc",
         "delta": -26.8,
@@ -485,6 +503,12 @@
         "delta": -1.8,
         "margin": 8.2,
         "reading": "technical-tie"
+      },
+      "hve-core": {
+        "against": "ai-dlc",
+        "delta": -23.2,
+        "margin": 8.9,
+        "reading": "below"
       },
       "kiro": {
         "against": "ai-dlc",
@@ -542,6 +566,12 @@
         "margin": 9.9,
         "reading": "technical-tie"
       },
+      "hve-core": {
+        "against": "ai-dlc",
+        "delta": -21.2,
+        "margin": 9.9,
+        "reading": "below"
+      },
       "kiro": {
         "against": "ai-dlc",
         "delta": -21.2,
@@ -598,6 +628,12 @@
         "margin": 9.2,
         "reading": "technical-tie"
       },
+      "hve-core": {
+        "against": "ai-dlc",
+        "delta": -23.6,
+        "margin": 9.5,
+        "reading": "below"
+      },
       "kiro": {
         "against": "ai-dlc",
         "delta": -26.8,
@@ -653,6 +689,12 @@
         "delta": 0.0,
         "margin": 10.2,
         "reading": "leader"
+      },
+      "hve-core": {
+        "against": "bmad",
+        "delta": -23.4,
+        "margin": 10.3,
+        "reading": "below"
       },
       "kiro": {
         "against": "bmad",
@@ -738,26 +780,32 @@
         "total": 57.2
       },
       {
-        "U": 2.8,
+        "U": 3.1,
         "rank": 6,
+        "slug": "hve-core",
+        "total": 48.8
+      },
+      {
+        "U": 2.8,
+        "rank": 7,
         "slug": "kiro",
         "total": 45.2
       },
       {
         "U": 3.3,
-        "rank": 7,
+        "rank": 8,
         "slug": "mattpocock",
         "total": 44.6
       },
       {
         "U": 2.8,
-        "rank": 8,
+        "rank": 9,
         "slug": "spec-kit",
         "total": 43.2
       },
       {
         "U": 2.8,
-        "rank": 9,
+        "rank": 10,
         "slug": "openspec",
         "total": 36.8
       }
@@ -794,26 +842,32 @@
         "total": 56.0
       },
       {
-        "U": 2.7,
+        "U": 3.2,
         "rank": 6,
+        "slug": "hve-core",
+        "total": 45.4
+      },
+      {
+        "U": 2.7,
+        "rank": 7,
         "slug": "kiro",
         "total": 44.4
       },
       {
         "U": 2.8,
-        "rank": 7,
+        "rank": 8,
         "slug": "mattpocock",
         "total": 43.8
       },
       {
         "U": 2.6,
-        "rank": 8,
+        "rank": 9,
         "slug": "spec-kit",
         "total": 43.2
       },
       {
         "U": 2.6,
-        "rank": 9,
+        "rank": 10,
         "slug": "openspec",
         "total": 38.8
       }
@@ -850,6 +904,12 @@
         "total": 53.8
       },
       {
+        "U": 2.9,
+        "rank": 6,
+        "slug": "hve-core",
+        "total": 45.0
+      },
+      {
         "U": 2.7,
         "rank": 6,
         "slug": "kiro",
@@ -857,19 +917,19 @@
       },
       {
         "U": 2.7,
-        "rank": 7,
+        "rank": 8,
         "slug": "mattpocock",
         "total": 43.8
       },
       {
         "U": 2.6,
-        "rank": 7,
+        "rank": 8,
         "slug": "spec-kit",
         "total": 43.8
       },
       {
         "U": 2.7,
-        "rank": 9,
+        "rank": 10,
         "slug": "openspec",
         "total": 36.2
       }
@@ -906,26 +966,32 @@
         "total": 51.0
       },
       {
-        "U": 2.9,
+        "U": 3.1,
         "rank": 6,
+        "slug": "hve-core",
+        "total": 44.8
+      },
+      {
+        "U": 2.9,
+        "rank": 7,
         "slug": "kiro",
         "total": 41.6
       },
       {
         "U": 2.9,
-        "rank": 7,
+        "rank": 8,
         "slug": "mattpocock",
         "total": 40.4
       },
       {
         "U": 2.8,
-        "rank": 8,
+        "rank": 9,
         "slug": "spec-kit",
         "total": 39.6
       },
       {
         "U": 2.8,
-        "rank": 9,
+        "rank": 10,
         "slug": "openspec",
         "total": 37.2
       }
@@ -980,8 +1046,14 @@
         "total": 46.6
       },
       {
-        "U": 2.9,
+        "U": 3.7,
         "rank": 9,
+        "slug": "hve-core",
+        "total": 45.4
+      },
+      {
+        "U": 2.9,
+        "rank": 10,
         "slug": "openspec",
         "total": 40.6
       }
@@ -1108,6 +1180,39 @@
           "agile-v"
         ],
         "median": 2,
+        "s": 2
+      }
+    ],
+    "hve-core": [
+      {
+        "best": 5,
+        "c": "C3",
+        "leaders": [
+          "addyosmani"
+        ],
+        "median": 3,
+        "s": 2
+      },
+      {
+        "best": 5,
+        "c": "C4",
+        "leaders": [
+          "agile-v",
+          "ai-dlc"
+        ],
+        "median": 3,
+        "s": 2
+      },
+      {
+        "best": 4,
+        "c": "C5",
+        "leaders": [
+          "agile-v",
+          "ai-dlc",
+          "bmad",
+          "superpowers"
+        ],
+        "median": 3,
         "s": 2
       }
     ],

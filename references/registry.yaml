@@ -1,5 +1,5 @@
 # references/registry.yaml
-# Pins verified against GitHub on 2026-11-27. Schema: plan §3.1. Parsed by engine/miniyaml.py.
+# Pins verified against GitHub on 2026-11-27 (hve-core on 2026-11-30). Schema: plan §3.1. Parsed by engine/miniyaml.py.
 schema: 1
 references:
   - slug: "ai-dlc"
@@ -301,6 +301,24 @@ references:
     publisher: "Ryan Carson"
     conflict: null
     notes: "main, 2026-02-02; additional reference"
+  - slug: "hve-core"
+    name: "Microsoft HVE Core"
+    origin: "Microsoft (open source)"
+    url: "https://github.com/microsoft/hve-core"
+    licence: "MIT"
+    licence_api: "MIT"
+    pin: "5e9d0dbb195cdbf4390c1d2d879756145f547d64"
+    subpath: null
+    shipped_root: null
+    host: "GitHub Copilot"
+    type: "open"
+    docs: []
+    status: "scored"
+    baseline: true
+    benchmark: false
+    publisher: "Microsoft"
+    conflict: null
+    notes: "main, 2026-11-30; plugin 3.2.2; default route the RPI Agent; additional reference (scored, outside verdicts); conflict check: published by Microsoft; the scorer model vendor does not publish it"
 variants:
   - slug: "gsd-legacy"
     name: "GSD (legacy repository)"

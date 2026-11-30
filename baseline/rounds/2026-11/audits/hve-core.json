@@ -1,0 +1,72 @@
+{
+  "checked": {
+    "L2": 9,
+    "L3": 1,
+    "L4": 34
+  },
+  "kept": {
+    "L2": 6,
+    "L3": 1,
+    "L4": 32
+  },
+  "log": [
+    {
+      "after": 1,
+      "before": 2,
+      "cell": "F15",
+      "evidence": "cache:hve-core/.github/skills/rpi/rpi/SKILL.md:202 (rpi-review and rpi-refine both activated in the main agent); cache:hve-core/.github/skills/rpi/rpi-refine/references/refinement.md:54-56 (the main agent owns and performs all four lenses; do not delegate whole lenses); cache:hve-core/.github/skills/rpi/rpi/SKILL.md:221 (Follow-up merges duplicates across both records); cache:hve-core/.github/skills/rpi/rpi-plan-critique/references/lens-assessment.md:9-17,31 (parallel lenses only on the plan)",
+      "lens": "L4",
+      "reason": "On the diff, R's path runs two sequential passes in the authoring agent (acceptance, then a single four-lens refinement pass) with a later dedup; the parallel lenses with consolidation exist only in plan critique. Common rules: F15=1 when lenses run only on the spec; a single multi-category pass is not multiple lenses (OpenSpec audit); Superpowers' two sequential reviewers without merge got 0. The Follow-up merge earns partial credit, not 2.",
+      "type": "a"
+    },
+    {
+      "after": 2,
+      "before": 0,
+      "cell": "F34",
+      "evidence": "cache:hve-core/evals/agent-behavior/stimuli/rpi-agent.yml:3-60 (RPI Agent routing, task-recovery and default-settings stimuli with graders); cache:hve-core/evals/agent-behavior/expectations/rpi-agent.expectations.yml:1-35; cache:hve-core/evals/baseline-equivalence/README.md:8-16,55-66 (customized RPI Agent vs plain-model baseline on 35 paired probes, comparison-judging contract, 3 trials); cache:hve-core/.github/workflows/eval-validation.yml:388-392,575-614 (Agent Eval Plan + Eval Execute on same-repo PRs, 'Fail job if eval execution failed'); cache:hve-core/.github/workflows/pr-validation.yml:560-574 (eval-validation required, soft-fail false)",
+      "lens": "L4",
+      "reason": "The lens excluded repo-root evals/ as outside the shipped boundary, a reason never applied to a benchmark: Addy Osmani (evals/, scripts/run-evals.js in CI) and AI-DLC (tests/ in CI) got F34=2 from repo-level suites; Superpowers got 1 only because its behaviour evals were not at the pin. HVE's suites measure the method's own agents (RPI Agent, Plan Critic, Reviewer, Researcher) and run in PR CI. Caveats: most RPI stimuli are tagged advisory, results are gitignored artifacts (no committed numbers), and the stimuli test routing conformance, not delivery outcomes, so they do not lift C6/C13 L5 (no measured loop efficacy or context-strategy comparison). Confidence M.",
+      "type": "g"
+    },
+    {
+      "after": 4,
+      "before": 3,
+      "cell": "C2",
+      "evidence": "brd-quality-reviewer.agent.md:1-12; brd-builder.agent.md:65; requirements-author/SKILL.md:140-200; templates/brd/brd-frontmatter-overlay.md:36-42,201; references/brd/requirements-quality-rubric.md:42; rpi-implement/SKILL.md:26-27",
+      "lens": "L2",
+      "reason": "BRD Builder -> RPI chain meets C2 L4: read-only fresh-context quality reviewer with ISO 29148 blocking thresholds (ambiguity stop), semver revisions with revision rationale and supersession lineage, mid-build Business Alignment impact step. L5 unmet: no deterministic spec validator.",
+      "type": "g"
+    },
+    {
+      "after": 4,
+      "before": 2,
+      "cell": "C5",
+      "evidence": "coding-standards/code-review/SKILL.md:26-30,70,90,97,73-76; references/review-contract.md:165-200; references/functional.md:21",
+      "lens": "L2",
+      "reason": "Opt-in Code Review agent on a PR snapshot (independence via fan-out to general-purpose tasks with no parent instructions, SKILL.md:90,97, or a separate chat): multi-axis (functional, standards, readiness incl. test evidence, security/sssc on request), severity scale, Critical/High -> request_changes; (a) parallel tasks with merge/dedup and (b) per-finding verification and dispositions. L5 unmet: (c) anti-sycophancy and (d) scoped re-review absent.",
+      "type": "g"
+    },
+    {
+      "after": 3,
+      "before": 2,
+      "cell": "C11",
+      "evidence": "agents/security/security-planner.agent.md:32,112,120-128; coding-standards/code-review/SKILL.md:44-51; shared/untrusted-content-boundary/SKILL.md",
+      "lens": "L2",
+      "reason": "Security Planner (design-time STRIDE) + Code Review security and sssc vectors (secrets, dependencies, pinning, provenance) meet C11 L3 on a composed shipped path. L4 unmet: threat modeling only user-invoked, not triggered by risk.",
+      "type": "g"
+    }
+  ],
+  "method": "hve-core",
+  "overrides": {
+    "L2": {
+      "C11": 3,
+      "C2": 4,
+      "C5": 4
+    },
+    "L4": {
+      "F15": 1,
+      "F34": 2
+    }
+  },
+  "round": "2026-11"
+}

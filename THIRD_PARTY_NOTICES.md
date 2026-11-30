@@ -25,10 +25,11 @@ This repository is under the MIT licence (`LICENSE`). It **does not vendor or re
 | `spec-kit` | GitHub Spec Kit | https://github.com/github/spec-kit | MIT | fetched at pin; scored and cited |
 | `openspec` | OpenSpec | https://github.com/Fission-AI/OpenSpec | MIT | fetched at pin; scored and cited |
 
-### Additional references (outside the verdict set; not scored in v0.1)
+### Additional references (outside the verdict set)
 
 | Slug | Method | Source | Licence | Use |
 |---|---|---|---|---|
+| `hve-core` | Microsoft HVE Core | https://github.com/microsoft/hve-core | MIT | fetched at pin; scored and cited (round 2026-11, additional reference) |
 | `gsd` | GSD Core | https://github.com/open-gsd/gsd-core | MIT | fetched at pin; to be scored (v0.2) |
 | `ralph` | Ralph (snarktank) | https://github.com/snarktank/ralph | MIT | fetched at pin; to be scored (v0.2) |
 

@@ -39,10 +39,11 @@ ROUNDS = baseline.rounds(ROOT)
 
 
 def baseline_pairs(r):
-    """The 144 pre-reconciliation pairs, read from the shipped scorecards (9 methods x 16)."""
+    """The 144 pre-reconciliation pairs, read from the shipped scorecards (9 benchmarks x 16; additional
+    references such as hve-core are outside the Appendix A agreement figure)."""
     d = baseline.round_dir(ROOT, r) / "scorecards"
     pairs = []
-    for slug_dir in sorted(p for p in d.iterdir() if p.is_dir()):
+    for slug_dir in sorted(p for p in d.iterdir() if p.is_dir() and p.name in A1):
         cards = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(slug_dir.glob("S-*.json"))]
         assert len(cards) == 2
         for i in range(1, 17):

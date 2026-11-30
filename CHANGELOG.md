@@ -4,6 +4,14 @@ All notable changes to this project are recorded here. The version authority is 
 
 ## [Unreleased]
 
+### Added
+- Microsoft HVE Core (`hve-core`, MIT) as a scored **additional reference** (`benchmark: false`) at `5e9d0dbb195cdbf4390c1d2d879756145f547d64` (plugin 3.2.2, reference host GitHub Copilot, default route the RPI Agent). L1 45.4 ± 3.2 (equal 45.0, startup 45.4, regulated 44.8, autonomous 48.8), rank 6 of the 10 scored public methods; L2 51.4, L3 A3, L4 40/68; T1 19,809, T2 9,941, T3 57,794, T0 4,363,212. Two scorers gave identical vectors (calibration on addyosmani 55.4 and 53.8 against 57.6; α 0.967 over the 32 target and calibration cells, 1.0 on the target alone). It is ranked and profiled but excluded from verdicts, medians, best values and S4.
+- Baseline round `2026-11`: `lenses/hve-core.json`, `audits/hve-core.json`, `scorecards/hve-core/`, the `l1.json` and `tokens.json` rows, recomputed `derived/` and `MANIFEST.json`. No reference run of this pipeline exists for HVE Core, so the files were written in the shape `engine baseline promote` writes and validated with the schemas; the token row was recomputed by `engine tokens --baseline` at the pin and every cited path exists there.
+- Tests: the scored values of hve-core, and a check that adding it leaves the benchmark medians, best values, leaders, the verdict set (#47) and superiority unchanged.
+
+### Changed
+- `README.md`, `THIRD_PARTY_NOTICES.md` and the sample report `docs/report/` list HVE Core in its additional-reference role. The display sensitivity now covers the ten scored references; verdicts still use the nine benchmarks plus the target.
+
 ## [0.1.0] - 2026-11-27
 
 Reproduction (A2) for 0.1: pending. Verdicts are unavailable for version 0.1 until the reproduction check is run; all comparisons are cross-round.

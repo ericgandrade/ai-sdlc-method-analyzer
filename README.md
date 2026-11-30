@@ -4,7 +4,7 @@
 
 ## What it is
 
-The AI SDLC Method Analyzer assesses an AI-assisted software development method (the skills, agents, prompts, templates and checks that tell coding agents how work goes from idea to production) against one frozen, 16-criterion methodology. It outputs a scored, evidence-cited assessment and a self-contained comparative report (HTML and Markdown) against a pinned baseline of nine public methods. It measures what a method specifies and implements on a reference scenario, not field outcomes such as productivity or defect rates.
+The AI SDLC Method Analyzer assesses an AI-assisted software development method (the skills, agents, prompts, templates and checks that tell coding agents how work goes from idea to production) against one frozen, 16-criterion methodology. It outputs a scored, evidence-cited assessment and a self-contained comparative report (HTML and Markdown) against a pinned baseline of nine public benchmark methods, plus scored additional references shown outside the verdicts. It measures what a method specifies and implements on a reference scenario, not field outcomes such as productivity or defect rates.
 
 ## Prerequisites
 
@@ -186,10 +186,13 @@ Round `2026-11`, date-base 2026-11-27, frozen with methodology v1.0. The nine **
 | `spec-kit` | GitHub Spec Kit | GitHub | MIT | `a4d57122` | 43.2 ± 2.6 | 45.0 | A2 | 49% | 32,240 |
 | `openspec` | OpenSpec | Fission AI | MIT | `0c737dc1` | 38.8 ± 2.6 | 38.8 | A1 | 40% | 13,998 |
 
-**Additional references** are registered but outside the verdict set. They are not scored in v0.1; their first scoring runs are v0.2.
+Microsoft HVE Core, an **additional reference**, scores 45.4 ± 3.2 under the same methodology and rubric and ranks 6th among the 10 scored public methods. It is not a benchmark: it is ranked and profiled, but enters no verdict, median, best value or S4.
+
+**Additional references** are registered but outside the verdict set. HVE Core is scored in round `2026-11`; GSD and Ralph are not yet scored, and their first scoring runs are v0.2.
 
 | slug | Method | Origin | Licence | Pin | Status |
 |---|---|---|---|---|---|
+| `hve-core` | Microsoft HVE Core | Microsoft | MIT | `5e9d0dbb` | additional reference, scored 45.4 ± 3.2 (rank among the 10: 6th); L2 51.4, L3 A3, L4 59%, T3 57,794; outside verdicts |
 | `gsd` | GSD Core ("Get Shit Done") | Open GSD | MIT | `e3dcca27` | to score (v0.2) |
 | `ralph` | Ralph (snarktank implementation of the Ralph loop) | Ryan Carson; technique by Geoffrey Huntley | MIT | `6c53cb0b` | to score (v0.2) |
 
@@ -219,7 +222,7 @@ Your source never leaves your machine except to the model provider your agent ho
 7. **To undo a bad promotion,** `git revert` the promotion commit; `engine baseline verify` must pass afterwards.
 8. New references join as *additional references* (`benchmark: false`). Only a new methodology version can change the benchmark set.
 
-In v0.1 no reference has yet been promoted by this route; the first promotions (GSD and Ralph) are v0.2.
+No reference has yet been promoted by this route. HVE Core was scored outside this pipeline's runs and added to the round in the shape `baseline promote` writes (see `baseline/rounds/2026-11/MANIFEST.json`); the first promotions through a reference run (GSD and Ralph) are v0.2.
 
 ## Pointing it at your own method
 
@@ -275,7 +278,7 @@ When citing a score, name the round (`2026-11`), the reference pin and the metho
 - Integer anchors are coarse.
 - Scorers are AI agents. Isolation, calibration, agreement statistics and a red team reduce, but do not remove, shared bias.
 - Isolation is prompt-only outside Claude Code: other hosts do not run the guard hook.
-- **U_recorded.** For references, U under the baseline profile is the value the reference round recorded. Recomputing it from the shipped scorecards reproduces 6 of 9; it differs for ai-dlc (3.8 against 3.1), bmad (2.9 against 2.7) and openspec (2.7 against 2.6).
+- **U_recorded.** For references, U under the baseline profile is the value the reference round recorded. Recomputing it from the shipped scorecards reproduces 6 of the 9 benchmarks (and hve-core's 3.2); it differs for ai-dlc (3.8 against 3.1), bmad (2.9 against 2.7) and openspec (2.7 against 2.6).
 - Runtime token consumption is not measured; T0–T3 are a static proxy. Rubric v2 §6 defines the future protocol.
 - Comparisons with additional references and cross-round comparisons carry no superiority verdict.
 - Self-assessments are labelled as such.
